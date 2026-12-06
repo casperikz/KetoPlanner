@@ -5284,6 +5284,10 @@
               <input id="ingName" class="search" placeholder="Name (e.g. my protein bread)" data-i18n-ph="macros_ing_name_ph" style="flex:1">
               <button id="ingLookupNameBtn" class="act-btn small" type="button" title="Lookup this name on eatntrack.ro" data-i18n-title="macros_eatntrack_lookup_title"><span data-i18n="macros_eatntrack_lookup_btn">🔍 eatntrack</span></button>
             </div>
+            <div style="display:flex;gap:6px">
+              <input id="ingAltName" class="search" placeholder="🌐 Translation RO/EN (optional — auto-translated)" data-i18n-ph="macros_ing_alt_ph" style="flex:1;font-size:var(--text-xs)" autocomplete="off">
+              <button id="ingAutoTransBtn" class="act-btn small" type="button" title="Auto-translate" style="white-space:nowrap">🌐 Auto</button>
+            </div>
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
               <input id="ingKcal" class="search" type="number" placeholder="kcal">
               <input id="ingProt" class="search" type="number" placeholder="P (g)">
@@ -6523,6 +6527,15 @@
           <select id="sfoodItemCategorySelect" class="sfood-field-input native-select"></select>
         </div>
 
+        <!-- Optional Bilingual Translation -->
+        <div class="sfood-field-group">
+          <label class="sfood-field-label" for="sfoodItemAltNameInput" data-i18n="shop_field_translation">🌐 Translation (EN ↔ RO, optional)</label>
+          <div style="display:flex;gap:6px">
+            <input type="text" id="sfoodItemAltNameInput" class="sfood-field-input" placeholder="Auto-translated if empty..." data-i18n-ph="macro_edit_alt_ph" style="flex:1" autocomplete="off">
+            <button id="sfoodItemAutoTransBtn" class="act-btn small" type="button" title="Auto-translate" style="white-space:nowrap;padding:0 10px">🌐 Auto</button>
+          </div>
+        </div>
+
         <!-- Macro profile from DB (per 100g) -->
         <div id="sfoodMacroCard" class="sfood-macro-card hidden">
           <span class="sfood-macro-title" data-i18n="shop_macros_per_100g">Macronutrients (per 100g)</span>
@@ -6835,6 +6848,13 @@
           <div>
             <label class="tiny muted" data-i18n="macro_edit_name">Ingredient Name</label>
             <input id="macroEditName" class="search" type="text" style="font-weight:600" autocomplete="off">
+          </div>
+          <div>
+            <label class="tiny muted" id="macroEditAltLabel" data-i18n="macro_edit_alt_label">🌐 Translation (EN ↔ RO, optional)</label>
+            <div style="display:flex;gap:6px">
+              <input id="macroEditAltName" class="search" type="text" placeholder="Auto-translated if empty..." data-i18n-ph="macro_edit_alt_ph" style="flex:1" autocomplete="off">
+              <button id="macroEditAutoTransBtn" class="act-btn small" type="button" title="Auto-translate now" style="white-space:nowrap">🌐 Auto</button>
+            </div>
           </div>
           <div>
             <label class="tiny muted" data-i18n="macro_edit_basis">Basis</label>
@@ -7533,6 +7553,10 @@ const I18N = {
     shop_cat_from_hist_title: "🕒 Quick-Categorize Recent History Items",
     shop_cat_from_hist_desc: "Assign categories to items you have previously added to your shopping list.",
     shop_field_category: "Category",
+    shop_field_translation: "🌐 Translation (EN ↔ RO, optional)",
+    macros_ing_alt_ph: "🌐 Romanian translation (optional — auto-translated)",
+    macro_edit_alt_label: "🌐 Translation (RO / EN, optional)",
+    macro_edit_alt_ph: "Auto-translated if empty...",
     recipes_scale_label: "🎯 Scale to kcal:",
     recipes_scale_ph: "Original",
     recipes_scale_reset: "↺ Reset",
@@ -8137,6 +8161,10 @@ const I18N = {
     shop_cat_from_hist_title: "🕒 Categorisește Rapid din Istoric",
     shop_cat_from_hist_desc: "Atribuie categorii articolelor adăugate anterior în lista de cumpărături.",
     shop_field_category: "Categorie",
+    shop_field_translation: "🌐 Traducere (RO ↔ EN, opțional)",
+    macros_ing_alt_ph: "🌐 Traducere în engleză (opțional — tradus automat)",
+    macro_edit_alt_label: "🌐 Traducere (EN / RO, opțional)",
+    macro_edit_alt_ph: "Se traduce automat dacă e gol...",
     recipes_scale_label: "🎯 Ajustează la kcal:",
     recipes_scale_ph: "Original",
     recipes_scale_reset: "↺ Reset",
@@ -11153,7 +11181,7 @@ const RO_TO_EN_ING = {
     "galbiori proaspeti": "chanterelles",
     "lapte": "milk",
     "lapte integral": "whole milk",
-    "lapte de vaca": "milk",
+    "lapte de vaca": "cow milk",
     "lapte de migdale": "almond milk",
     "lapte de cocos": "coconut milk",
     "lapte de soia": "soy milk",
@@ -11414,19 +11442,547 @@ function t(key, fallback) {
   return fallback || key;
 }
 
-function tIng(name) {
+/* HYBRID BILINGUAL TRANSLATION ENGINE (Custom Cache + Built-In + Offline Compositional + Online Auto-Translate) */
+let customTranslations = { enToRo: {}, roToEn: {} };
+
+const EXTRA_EN_TO_RO_PHRASES = {
+  'cow milk': 'lapte de vacă',
+  'goat milk': 'lapte de capră',
+  'sheep milk': 'lapte de oaie',
+  'buffalo milk': 'lapte de bivoliță',
+  'liquid soap': 'săpun lichid',
+  'hand soap': 'săpun de mâini',
+  'dish soap': 'detergent de vase',
+  'dishwashing liquid': 'detergent de vase',
+  'laundry detergent': 'detergent de rufe',
+  'fabric softener': 'balsam de rufe',
+  'shower gel': 'gel de duș',
+  'body wash': 'gel de duș',
+  'shampoo': 'șampon',
+  'conditioner': 'balsam de păr',
+  'toothpaste': 'pastă de dinți',
+  'toothbrush': 'periuță de dinți',
+  'toilet paper': 'hârtie igienică',
+  'paper towels': 'prosoape de hârtie',
+  'wet wipes': 'șervețele umede',
+  'trash bags': 'saci de gunoi',
+  'garbage bags': 'saci de gunoi',
+  'dog food': 'mâncare de câine',
+  'dog treats': 'recompense pentru câine',
+  'cat food': 'mâncare de pisică',
+  'sparkling water': 'apă minerală carbogazoasă',
+  'mineral water': 'apă minerală',
+  'still water': 'apă plată',
+  'chicken wings': 'aripioare de pui',
+  'chicken drumsticks': 'ciocănele de pui',
+  'chicken liver': 'ficat de pui',
+  'turkey breast': 'piept de curcan',
+  'turkey thigh': 'pulpă de curcan',
+  'pork ribs': 'coaste de porc',
+  'pork chop': 'cotlet de porc',
+  'pork chops': 'cotlete de porc',
+  'pork neck': 'ceafă de porc',
+  'beef steak': 'friptură de vită',
+  'smoked salmon': 'somon afumat',
+  'smoked mackerel': 'macrou afumat',
+  'smoked trout': 'păstrăv afumat',
+  'smoked bacon': 'bacon afumat',
+  'smoked cheese': 'brânză afumată',
+  'smoked paprika': 'boia afumată',
+  'sweet paprika': 'boia dulce',
+  'hot paprika': 'boia iute',
+  'cow cheese': 'brânză de vacă',
+  'goat cheese': 'brânză de capră',
+  'sheep cheese': 'brânză de oaie',
+  'cream': 'smântână',
+  'whipping cream': 'smântână pentru frișcă',
+  'cooking cream': 'smântână de gătit',
+  'breast': 'piept',
+  'thigh': 'pulpă',
+  'thighs': 'pulpe',
+  'wings': 'aripioare',
+  'ribs': 'coaste',
+  'liver': 'ficat',
+  'fillet': 'file',
+  'steak': 'friptură',
+  'sausage': 'cârnați',
+  'sausages': 'cârnați',
+  'ham': 'șuncă',
+  'soap': 'săpun',
+  'detergent': 'detergent',
+  'water': 'apă',
+  'tea': 'ceai',
+  'coffee': 'cafea',
+  'juice': 'suc',
+  'beer': 'bere',
+  'wine': 'vin',
+  'oil': 'ulei',
+  'vinegar': 'oțet',
+  'flour': 'făină',
+  'bread': 'pâine',
+  'cheese': 'brânză',
+  'yogurt': 'iaurt',
+  'yoghurt': 'iaurt',
+  'butter': 'unt',
+  'milk': 'lapte',
+  'meat': 'carne',
+  'fish': 'pește',
+  'soup': 'supă',
+  'salad': 'salată',
+  'sauce': 'sos',
+  'paste': 'pastă',
+  'powder': 'pudră',
+  'seeds': 'semințe',
+  'nuts': 'nuci',
+  'berries': 'fructe de pădure',
+  'peppers': 'ardei',
+  'pepper': 'piper',
+  'salt': 'sare'
+};
+
+const EXTRA_RO_TO_EN_PHRASES = {};
+Object.keys(EXTRA_EN_TO_RO_PHRASES).forEach(k => {
+  const roV = EXTRA_EN_TO_RO_PHRASES[k];
+  EXTRA_RO_TO_EN_PHRASES[roV.toLowerCase()] = k;
+  if (typeof stripRo === 'function') EXTRA_RO_TO_EN_PHRASES[stripRo(roV.toLowerCase())] = k;
+});
+
+// English prefix modifiers -> Romanian post-modifiers [masc, fem, plural]
+const EN_PREFIX_MODIFIERS = [
+  { en: 'extra virgin', ro: ['extravirgin', 'extravirgină', 'extravirgine'] },
+  { en: 'full-fat', ro: ['integral', 'integrală', 'integrale'] },
+  { en: 'full fat', ro: ['integral', 'integrală', 'integrale'] },
+  { en: 'low-fat', ro: ['degresat', 'degresată', 'degresate'] },
+  { en: 'low fat', ro: ['degresat', 'degresată', 'degresate'] },
+  { en: 'fat-free', ro: ['fără grăsime', 'fără grăsime', 'fără grăsime'] },
+  { en: 'sugar-free', ro: ['fără zahăr', 'fără zahăr', 'fără zahăr'] },
+  { en: 'gluten-free', ro: ['fără gluten', 'fără gluten', 'fără gluten'] },
+  { en: 'lactose-free', ro: ['fără lactoză', 'fără lactoză', 'fără lactoză'] },
+  { en: 'grass-fed', ro: ['hrănit cu iarbă', 'hrănită cu iarbă', 'hrănite cu iarbă'] },
+  { en: 'free-range', ro: ['de țară', 'de țară', 'de țară'] },
+  { en: 'smoked', ro: ['afumat', 'afumată', 'afumate'] },
+  { en: 'fresh', ro: ['proaspăt', 'proaspătă', 'proaspete'] },
+  { en: 'frozen', ro: ['congelat', 'congelată', 'congelate'] },
+  { en: 'dried', ro: ['uscat', 'uscată', 'uscate'] },
+  { en: 'dry', ro: ['uscat', 'uscată', 'uscate'] },
+  { en: 'grilled', ro: ['la grătar', 'la grătar', 'la grătar'] },
+  { en: 'roasted', ro: ['copt', 'coaptă', 'coapte'] },
+  { en: 'baked', ro: ['la cuptor', 'la cuptor', 'la cuptor'] },
+  { en: 'boiled', ro: ['fiert', 'fiartă', 'fierte'] },
+  { en: 'fried', ro: ['prăjit', 'prăjită', 'prăjite'] },
+  { en: 'steamed', ro: ['la abur', 'la abur', 'la abur'] },
+  { en: 'raw', ro: ['crud', 'crudă', 'crude'] },
+  { en: 'organic', ro: ['bio', 'bio', 'bio'] },
+  { en: 'bio', ro: ['bio', 'bio', 'bio'] },
+  { en: 'unsweetened', ro: ['neîndulcit', 'neîndulcită', 'neîndulcite'] },
+  { en: 'sweetened', ro: ['îndulcit', 'îndulcită', 'îndulcite'] },
+  { en: 'unsalted', ro: ['nesărat', 'nesărată', 'nesărate'] },
+  { en: 'salted', ro: ['sărat', 'sărată', 'sărate'] },
+  { en: 'marinated', ro: ['marinat', 'marinată', 'marinate'] },
+  { en: 'sliced', ro: ['feliat', 'feliată', 'feliate'] },
+  { en: 'grated', ro: ['ras', 'rasă', 'rase'] },
+  { en: 'shredded', ro: ['ras', 'rasă', 'rase'] },
+  { en: 'chopped', ro: ['tocat', 'tocată', 'tocate'] },
+  { en: 'diced', ro: ['cuburi', 'cuburi', 'cuburi'] },
+  { en: 'minced', ro: ['tocat', 'tocată', 'tocate'] },
+  { en: 'ground', ro: ['tocat', 'tocată', 'tocate'] },
+  { en: 'pickled', ro: ['murat', 'murată', 'murate'] },
+  { en: 'spicy', ro: ['picant', 'picantă', 'picante'] },
+  { en: 'hot', ro: ['iute', 'iute', 'iuți'] },
+  { en: 'sweet', ro: ['dulce', 'dulce', 'dulci'] },
+  { en: 'sour', ro: ['acru', 'acră', 'acre'] },
+  { en: 'lean', ro: ['slab', 'slabă', 'slabe'] },
+  { en: 'whole', ro: ['întreg', 'întreagă', 'întregi'] },
+  { en: 'liquid', ro: ['lichid', 'lichidă', 'lichide'] },
+  { en: 'canned', ro: ['la conservă', 'la conservă', 'la conservă'] },
+  { en: 'tinned', ro: ['la conservă', 'la conservă', 'la conservă'] },
+  { en: 'boneless', ro: ['dezosat', 'dezosată', 'dezosate'] },
+  { en: 'skinless', ro: ['fără piele', 'fără piele', 'fără piele'] },
+  { en: 'wild', ro: ['sălbatic', 'sălbatică', 'sălbatice'] },
+  { en: 'aged', ro: ['maturat', 'maturată', 'maturate'] },
+  { en: 'red', ro: ['roșu', 'roșie', 'roșii'] },
+  { en: 'green', ro: ['verde', 'verde', 'verzi'] },
+  { en: 'yellow', ro: ['galben', 'galbenă', 'galbene'] },
+  { en: 'white', ro: ['alb', 'albă', 'albe'] },
+  { en: 'black', ro: ['negru', 'neagră', 'negre'] },
+  { en: 'dark', ro: ['neagră', 'neagră', 'negre'] }
+];
+
+const EN_SOURCE_MODIFIERS = [
+  { en: 'cow', ro: 'de vacă' },
+  { en: 'cows', ro: 'de vacă' },
+  { en: 'goat', ro: 'de capră' },
+  { en: 'sheep', ro: 'de oaie' },
+  { en: 'buffalo', ro: 'de bivoliță' },
+  { en: 'duck', ro: 'de rață' },
+  { en: 'quail', ro: 'de prepeliță' },
+  { en: 'goose', ro: 'de gâscă' },
+  { en: 'turkey', ro: 'de curcan' },
+  { en: 'chicken', ro: 'de pui' },
+  { en: 'pork', ro: 'de porc' },
+  { en: 'beef', ro: 'de vită' },
+  { en: 'lamb', ro: 'de miel' },
+  { en: 'veal', ro: 'de vițel' },
+  { en: 'coconut', ro: 'de cocos' },
+  { en: 'almond', ro: 'de migdale' },
+  { en: 'walnut', ro: 'de nuci' },
+  { en: 'hazelnut', ro: 'de alune' },
+  { en: 'cashew', ro: 'de caju' },
+  { en: 'pistachio', ro: 'de fistic' },
+  { en: 'olive', ro: 'de măsline' },
+  { en: 'avocado', ro: 'de avocado' },
+  { en: 'sesame', ro: 'de susan' },
+  { en: 'pumpkin', ro: 'de dovleac' },
+  { en: 'sunflower', ro: 'de floarea-soarelui' },
+  { en: 'flaxseed', ro: 'de in' },
+  { en: 'flax', ro: 'de in' },
+  { en: 'hemp', ro: 'de cânepă' }
+];
+
+function guessRoGenderForm(roNoun) {
+  const w = String(roNoun || '').trim().toLowerCase().split(/\s+/)[0] || '';
+  if (/^(ouă|oua|semințe|seminte|nuci|fructe|ciuperci|roșii|rosii|măsline|masline|boabe|aripioare|coaste|pulpe|ciocănele|ciocanele|sardine|migdale|alune|prosoape|șervețele|servetele|legume|paste|afine|mure|căpșuni|capsuni|coacăze|coacaze|cireșe|cirese|vișine|visine|fâșii|fasii|felii|bucăți|bucati)$/.test(w)) return 2;
+  if (/^(brânză|branza|smântână|smantana|carne|pulpă|pulpa|ceafă|ceafa|șuncă|sunca|slănină|slanina|boia|apă|apa|pâine|paine|făină|faina|salată|salata|supă|supa|pastă|pasta|cremă|crema|ciocolată|ciocolata|varză|varza|ceapă|ceapa|vânătă|vanata|măslină|maslina|pastramă|pastrama|mâncare|mancare|hârtie|hartie|periuță|periuta)$/.test(w)) return 1;
+  if (w.endsWith('ă') || w.endsWith('a')) return 1;
+  return 0;
+}
+
+function lookupDirectEnToRo(key) {
+  if (!key) return null;
+  if (EN_TO_RO_ING[key]) return EN_TO_RO_ING[key];
+  if (EXTRA_EN_TO_RO_PHRASES[key]) return EXTRA_EN_TO_RO_PHRASES[key];
+  return null;
+}
+
+function lookupDirectRoToEn(key) {
+  if (!key) return null;
+  const s = (typeof stripRo === 'function') ? stripRo(key) : key;
+  if (RO_TO_EN_ING[key]) return RO_TO_EN_ING[key];
+  if (RO_TO_EN_ING[s]) return RO_TO_EN_ING[s];
+  if (EXTRA_RO_TO_EN_PHRASES[key]) return EXTRA_RO_TO_EN_PHRASES[key];
+  if (EXTRA_RO_TO_EN_PHRASES[s]) return EXTRA_RO_TO_EN_PHRASES[s];
+  return null;
+}
+
+function translateEnToRoOffline(cleanText) {
+  const direct = lookupDirectEnToRo(cleanText);
+  if (direct) return direct;
+
+  let rem = cleanText;
+  const postMods = [];
+  const sourceMods = [];
+  let changed = true;
+  let guard = 0;
+
+  while (changed && guard < 5) {
+    changed = false;
+    guard++;
+
+    // Try direct match on remaining base
+    const hit = lookupDirectEnToRo(rem);
+    if (hit && (postMods.length > 0 || sourceMods.length > 0)) {
+      const gIdx = guessRoGenderForm(hit);
+      const parts = [hit];
+      sourceMods.forEach(sm => parts.push(sm));
+      postMods.reverse().forEach(pm => parts.push(pm[gIdx] || pm[0]));
+      return parts.join(' ');
+    }
+
+    // Peel English prefix adjective modifiers
+    for (let i = 0; i < EN_PREFIX_MODIFIERS.length; i++) {
+      const m = EN_PREFIX_MODIFIERS[i];
+      if (rem.startsWith(m.en + ' ')) {
+        postMods.push(m.ro);
+        rem = rem.slice(m.en.length + 1).trim();
+        changed = true;
+        break;
+      }
+    }
+    if (changed) continue;
+
+    // Peel English source modifier (e.g. 'cow milk' -> 'milk' + 'de vacă')
+    for (let i = 0; i < EN_SOURCE_MODIFIERS.length; i++) {
+      const sm = EN_SOURCE_MODIFIERS[i];
+      if (rem.startsWith(sm.en + ' ')) {
+        const rest = rem.slice(sm.en.length + 1).trim();
+        if (rest) {
+          sourceMods.push(sm.ro);
+          rem = rest;
+          changed = true;
+          break;
+        }
+      }
+    }
+  }
+
+  const finalHit = lookupDirectEnToRo(rem);
+  if (finalHit && (postMods.length > 0 || sourceMods.length > 0)) {
+    const gIdx = guessRoGenderForm(finalHit);
+    const parts = [finalHit];
+    sourceMods.forEach(sm => parts.push(sm));
+    postMods.reverse().forEach(pm => parts.push(pm[gIdx] || pm[0]));
+    return parts.join(' ');
+  }
+  return null;
+}
+
+function translateRoToEnOffline(cleanText) {
+  const direct = lookupDirectRoToEn(cleanText);
+  if (direct) return direct;
+
+  let rem = cleanText;
+  let remStripped = (typeof stripRo === 'function') ? stripRo(rem) : rem;
+  const preMods = [];
+  let changed = true;
+  let guard = 0;
+
+  while (changed && guard < 5) {
+    changed = false;
+    guard++;
+
+    const hit = lookupDirectRoToEn(rem);
+    if (hit && preMods.length > 0) {
+      return preMods.concat([hit]).join(' ');
+    }
+
+    // Peel trailing Romanian adjectives (afumat/afumată, proaspăt, congelat, lichid, bio, etc.)
+    for (let i = 0; i < EN_PREFIX_MODIFIERS.length; i++) {
+      const m = EN_PREFIX_MODIFIERS[i];
+      for (let j = 0; j < m.ro.length; j++) {
+        const roForm = m.ro[j];
+        const roFormS = (typeof stripRo === 'function') ? stripRo(roForm) : roForm;
+        if (rem.endsWith(' ' + roForm) || remStripped.endsWith(' ' + roFormS)) {
+          preMods.unshift(m.en);
+          rem = rem.slice(0, rem.length - roForm.length - 1).trim();
+          remStripped = (typeof stripRo === 'function') ? stripRo(rem) : rem;
+          changed = true;
+          break;
+        }
+      }
+      if (changed) break;
+    }
+    if (changed) continue;
+
+    // Peel trailing Romanian source phrase (de vacă, de capră, de oaie, etc.)
+    for (let i = 0; i < EN_SOURCE_MODIFIERS.length; i++) {
+      const sm = EN_SOURCE_MODIFIERS[i];
+      const smS = (typeof stripRo === 'function') ? stripRo(sm.ro) : sm.ro;
+      if (rem.endsWith(' ' + sm.ro) || remStripped.endsWith(' ' + smS)) {
+        preMods.push(sm.en);
+        rem = rem.slice(0, rem.length - sm.ro.length - 1).trim();
+        remStripped = (typeof stripRo === 'function') ? stripRo(rem) : rem;
+        changed = true;
+        break;
+      }
+    }
+  }
+
+  const finalHit = lookupDirectRoToEn(rem);
+  if (finalHit && preMods.length > 0) {
+    return preMods.concat([finalHit]).join(' ');
+  }
+  return null;
+}
+
+function saveCustomTranslationPair(enText, roText, persist = true) {
+  const enVal = String(enText || '').trim();
+  const roVal = String(roText || '').trim();
+  if (!enVal || !roVal) return;
+  if (!customTranslations || typeof customTranslations !== 'object') {
+    customTranslations = { enToRo: {}, roToEn: {} };
+  }
+  if (!customTranslations.enToRo) customTranslations.enToRo = {};
+  if (!customTranslations.roToEn) customTranslations.roToEn = {};
+
+  const enKey = enVal.toLowerCase();
+  const roKey = roVal.toLowerCase();
+  const roKeyStripped = (typeof stripRo === 'function') ? stripRo(roKey) : roKey;
+
+  customTranslations.enToRo[enKey] = roVal;
+  customTranslations.roToEn[roKey] = enVal;
+  if (roKeyStripped && roKeyStripped !== roKey) {
+    customTranslations.roToEn[roKeyStripped] = enVal;
+  }
+  if (persist && typeof saveState === 'function') {
+    saveState();
+  }
+}
+
+function detectLikelyRo(text) {
+  const s = String(text || '').trim().toLowerCase();
+  if (/[ăâîșțşţ]/.test(s)) return true;
+  if (/\b(de|cu|fara|fără|lapte|branza|brânză|piept|pulpa|pulpă|carne|sapun|săpun|ulei|unt|iaurt|smantana|smântână|pui|porc|vita|vită|miel|curcan|afumat|proaspat|congelat|lichid)\b/i.test(s)) return true;
+  if (RO_TO_EN_ING[s] || (typeof stripRo === 'function' && RO_TO_EN_ING[stripRo(s)])) return true;
+  return false;
+}
+
+const _pendingAutoTranslateKeys = new Set();
+
+async function translateTextOnline(text, fromLang, toLang) {
+  const q = String(text || '').trim();
+  if (!q || fromLang === toLang) return null;
+
+  const googleUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromLang)}&tl=${encodeURIComponent(toLang)}&dt=t&q=${encodeURIComponent(q)}`;
+  const myMemUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${encodeURIComponent(fromLang + '|' + toLang)}`;
+
+  async function fetchJsonText(url) {
+    if (window.Android && typeof window.Android.fetchUrl === 'function' && typeof fetchExternalUrl === 'function') {
+      return await fetchExternalUrl(url);
+    }
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tid = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+    try {
+      const resp = await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+      if (tid) clearTimeout(tid);
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return await resp.text();
+    } catch (e) {
+      if (tid) clearTimeout(tid);
+      throw e;
+    }
+  }
+
+  // 1. Primary: Google Translate public gtx endpoint
+  try {
+    const raw = await fetchJsonText(googleUrl);
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && Array.isArray(parsed[0])) {
+      const translated = parsed[0].map(seg => (Array.isArray(seg) && seg[0]) ? seg[0] : '').join('').trim();
+      if (translated && translated.toLowerCase() !== q.toLowerCase()) {
+        return translated;
+      }
+    }
+  } catch (e) {}
+
+  // 2. Fallback: MyMemory API
+  try {
+    const raw2 = await fetchJsonText(myMemUrl);
+    const parsed2 = JSON.parse(raw2);
+    const t2 = parsed2 && parsed2.responseData && parsed2.responseData.translatedText ? String(parsed2.responseData.translatedText).trim() : '';
+    if (t2 && !/MYMEMORY WARNING|INVALID LANGUAGE/i.test(t2) && t2.toLowerCase() !== q.toLowerCase()) {
+      return t2;
+    }
+  } catch (e) {}
+
+  return null;
+}
+
+async function autoTranslateIngredientAsync(rawName, sourceLangHint) {
+  const clean = String(rawName || '').trim();
+  if (!clean || clean.length < 2) return null;
+  const low = clean.toLowerCase();
+  const stripped = (typeof stripRo === 'function') ? stripRo(low) : low;
+
+  // Already explicitly translated in custom cache or built-in dict?
+  if (customTranslations?.enToRo?.[low] || customTranslations?.roToEn?.[low] || customTranslations?.roToEn?.[stripped]) {
+    return null;
+  }
+  if (EN_TO_RO_ING[low] || RO_TO_EN_ING[low] || RO_TO_EN_ING[stripped]) {
+    return null;
+  }
+
+  const srcLang = sourceLangHint || (detectLikelyRo(clean) ? 'ro' : 'en');
+  const tgtLang = (srcLang === 'ro') ? 'en' : 'ro';
+
+  // First try instant offline compositional translation!
+  const offlineRes = (tgtLang === 'ro') ? translateEnToRoOffline(low) : translateRoToEnOffline(low);
+  if (offlineRes && offlineRes.toLowerCase() !== low) {
+    if (tgtLang === 'ro') saveCustomTranslationPair(clean, offlineRes, true);
+    else saveCustomTranslationPair(offlineRes, clean, true);
+    return offlineRes;
+  }
+
+  // Otherwise try online auto-translate (non-blocking, deduplicated)
+  const lockKey = `${srcLang}:${low}`;
+  if (_pendingAutoTranslateKeys.has(lockKey)) return null;
+  _pendingAutoTranslateKeys.add(lockKey);
+
+  try {
+    const onlineRes = await translateTextOnline(clean, srcLang, tgtLang);
+    if (onlineRes && onlineRes.toLowerCase() !== low) {
+      if (tgtLang === 'ro') saveCustomTranslationPair(clean, onlineRes, true);
+      else saveCustomTranslationPair(onlineRes, clean, true);
+      if (typeof renderMacros === 'function' && currentTab === 'macros') renderMacros();
+      if (typeof renderShoppingPage === 'function' && currentTab === 'shopping') renderShoppingPage();
+      if (typeof renderStock === 'function' && currentTab === 'stock') renderStock();
+      if (typeof renderShopCatalogPage === 'function' && currentTab === 'shop-catalog') renderShopCatalogPage();
+      return onlineRes;
+    }
+  } catch (e) {
+    // Offline or network blocked: silent no-op
+  } finally {
+    _pendingAutoTranslateKeys.delete(lockKey);
+  }
+  return null;
+}
+
+async function backfillMissingTranslationsAsync() {
+  const candidates = new Set();
+  if (typeof customIngredients === 'object' && customIngredients) {
+    Object.keys(customIngredients).forEach(k => candidates.add(k));
+  }
+  if (Array.isArray(customShopItems)) {
+    customShopItems.forEach(it => { if (it && it.name) candidates.add(it.name); });
+  }
+  if (Array.isArray(shoppingList)) {
+    shoppingList.forEach(it => { if (it && it.name) candidates.add(it.name); });
+  }
+  let count = 0;
+  for (const name of candidates) {
+    if (count >= 10) break;
+    const low = String(name).trim().toLowerCase();
+    const stripped = (typeof stripRo === 'function') ? stripRo(low) : low;
+    if (customTranslations?.enToRo?.[low] || customTranslations?.roToEn?.[low] || customTranslations?.roToEn?.[stripped]) continue;
+    if (EN_TO_RO_ING[low] || RO_TO_EN_ING[low] || RO_TO_EN_ING[stripped]) continue;
+    count++;
+    autoTranslateIngredientAsync(name);
+  }
+}
+
+function tIng(name, targetLangOverride) {
   if (!name) return '';
-  const lang = (typeof settings !== 'undefined' && settings && settings.lang) ? settings.lang : 'en';
-  const clean = String(name).toLowerCase().trim();
-  const stripped = stripRo(clean);
+  const lang = targetLangOverride || ((typeof settings !== 'undefined' && settings && settings.lang) ? settings.lang : 'en');
+  const rawStr = String(name).trim();
+  const clean = rawStr.toLowerCase();
+  const stripped = (typeof stripRo === 'function') ? stripRo(clean) : clean;
+
+  // Separate trailing parenthetical or percentage suffix e.g. ' (Lidl)' or ' 3.5%'
+  const parenMatch = rawStr.match(/^(.+?)(\s*\([^)]*\))$/);
+  const baseRaw = parenMatch ? parenMatch[1].trim() : rawStr;
+  const suffix = parenMatch ? parenMatch[2] : '';
+  const baseClean = baseRaw.toLowerCase();
+  const baseStripped = (typeof stripRo === 'function') ? stripRo(baseClean) : baseClean;
+
   if (lang === 'ro') {
+    // 1. Custom / cached translations first
+    if (customTranslations && customTranslations.enToRo) {
+      if (customTranslations.enToRo[clean]) return customTranslations.enToRo[clean];
+      if (customTranslations.enToRo[stripped]) return customTranslations.enToRo[stripped];
+      if (suffix && customTranslations.enToRo[baseClean]) return customTranslations.enToRo[baseClean] + suffix;
+    }
+    // 2. Built-in exact dictionary
     if (EN_TO_RO_ING[clean]) return EN_TO_RO_ING[clean];
     if (EN_TO_RO_ING[stripped]) return EN_TO_RO_ING[stripped];
-    const base = clean.replace(/\s*\([^)]*\)/g, '').trim();
-    if (EN_TO_RO_ING[base]) return EN_TO_RO_ING[base];
+    if (EN_TO_RO_ING[baseClean]) return EN_TO_RO_ING[baseClean] + suffix;
+    // 3. Offline compositional translation (e.g. 'Smoked chicken breast' -> 'piept de pui afumat', 'Cow milk' -> 'lapte de vacă')
+    const comp = translateEnToRoOffline(baseClean);
+    if (comp) return comp + suffix;
   } else {
+    // 1. Custom / cached translations first
+    if (customTranslations && customTranslations.roToEn) {
+      if (customTranslations.roToEn[clean]) return customTranslations.roToEn[clean];
+      if (customTranslations.roToEn[stripped]) return customTranslations.roToEn[stripped];
+      if (suffix && customTranslations.roToEn[baseClean]) return customTranslations.roToEn[baseClean] + suffix;
+      if (suffix && customTranslations.roToEn[baseStripped]) return customTranslations.roToEn[baseStripped] + suffix;
+    }
+    // 2. Built-in exact dictionary
     if (RO_TO_EN_ING[clean]) return RO_TO_EN_ING[clean];
     if (RO_TO_EN_ING[stripped]) return RO_TO_EN_ING[stripped];
+    if (RO_TO_EN_ING[baseClean]) return RO_TO_EN_ING[baseClean] + suffix;
+    if (RO_TO_EN_ING[baseStripped]) return RO_TO_EN_ING[baseStripped] + suffix;
+    // 3. Offline compositional translation (e.g. 'Piept de pui afumat' -> 'smoked chicken breast')
+    const comp = translateRoToEnOffline(baseClean);
+    if (comp) return comp + suffix;
   }
   return name;
 }
@@ -12309,6 +12865,12 @@ const CUP_DENSITY = {
     let shoppingHistory = Array.isArray(SAVED.shoppingHistory) ? SAVED.shoppingHistory : [];
     let customShopCategories = Array.isArray(SAVED.customShopCategories) ? SAVED.customShopCategories : [];
     let customShopItems = Array.isArray(SAVED.customShopItems) ? SAVED.customShopItems : [];
+    if (SAVED.customTranslations && typeof SAVED.customTranslations === 'object') {
+      customTranslations = {
+        enToRo: Object.assign({}, SAVED.customTranslations.enToRo || {}),
+        roToEn: Object.assign({}, SAVED.customTranslations.roToEn || {})
+      };
+    }
     if (!SAVED.shoppingHistory && Array.isArray(shoppingList) && shoppingList.length > 0) {
       const seenInitHist = new Set();
       shoppingList.forEach((it, idx) => {
@@ -12536,7 +13098,7 @@ const CUP_DENSITY = {
                 editedBuiltInMacros, deletedBuiltInMacros, customIngredients,
                 stockCategoryOverrides, cloudMacroDatabase, cloudStockCategories,
                 settings, stock, packSizes, stores, ticked, meta,
-                fasting, shopGroupByAisle, shoppingHistory, customShopCategories, customShopItems
+                fasting, shopGroupByAisle, shoppingHistory, customShopCategories, customShopItems, customTranslations
               }));
             } catch(e) {}
             if (masterMacroInitialLoaded) {
@@ -12645,6 +13207,12 @@ const CUP_DENSITY = {
             customShopItems = data.customShopItems;
             if (currentTab === 'shop-catalog' && typeof renderShopCatalogPage === 'function') renderShopCatalogPage();
           }
+          if (data.customTranslations && typeof data.customTranslations === 'object') {
+            customTranslations = {
+              enToRo: Object.assign({}, customTranslations.enToRo || {}, data.customTranslations.enToRo || {}),
+              roToEn: Object.assign({}, customTranslations.roToEn || {}, data.customTranslations.roToEn || {})
+            };
+          }
 
           if (data.editedBuiltInMacros && typeof data.editedBuiltInMacros === 'object') {
             editedBuiltInMacros = data.editedBuiltInMacros;
@@ -12692,7 +13260,7 @@ const CUP_DENSITY = {
               stockCategoryOverrides, cloudMacroDatabase, cloudStockCategories,
               settings, stock, packSizes, stores, ticked, meta,
               fasting, shopGroupByAisle, healthLog, plannerStartDate,
-              shoppingHistory, customShopCategories, customShopItems
+              shoppingHistory, customShopCategories, customShopItems, customTranslations
             }));
           } catch(e) {}
 
@@ -12745,6 +13313,7 @@ const CUP_DENSITY = {
           shoppingHistory: shoppingHistory,
           customShopCategories: customShopCategories,
           customShopItems: customShopItems,
+          customTranslations: customTranslations,
           healthLog: healthLog,
           plannerStartDate: plannerStartDate || ''
         };
@@ -12777,7 +13346,7 @@ const CUP_DENSITY = {
           stockCategoryOverrides, cloudMacroDatabase, cloudStockCategories,
           settings, stock, packSizes, stores, ticked, meta,
           fasting, shopGroupByAisle, healthLog, plannerStartDate,
-          shoppingHistory, customShopCategories, customShopItems
+          shoppingHistory, customShopCategories, customShopItems, customTranslations
         }));
       } catch (e) {
         console.error('Failed to save state to localStorage:', e);
@@ -15885,6 +16454,7 @@ const CUP_DENSITY = {
       } else {
         stock[currentStockTab].push({ name: capitalize(val), have: true, qty: 1 });
       }
+      autoTranslateIngredientAsync(val);
       inp.value = '';
       saveState();
       renderStock();
@@ -16064,7 +16634,14 @@ const CUP_DENSITY = {
       if (!wrap) return;
 
       const q = (document.getElementById('macroSearch')?.value || '').trim().toLowerCase();
-      let rows = MACRO_ROWS.filter(r => !q || r.name.toLowerCase().includes(q));
+      const strippedQ = (typeof stripRo === 'function') ? stripRo(q) : q;
+      let rows = MACRO_ROWS.filter(r => {
+        if (!q) return true;
+        const origLow = r.name.toLowerCase();
+        const transLow = tIng(r.name).toLowerCase();
+        const transStrip = (typeof stripRo === 'function') ? stripRo(transLow) : transLow;
+        return origLow.includes(q) || transLow.includes(q) || transStrip.includes(strippedQ);
+      });
 
       if (activeMacroStockFilter === 'have') {
         rows = rows.filter(r => isItemInStock(r.name) === true);
@@ -16118,7 +16695,7 @@ const CUP_DENSITY = {
         <div class="macro-card">
           <div class="macro-card-top">
             <div>
-              <strong>${capitalize(r.name)}</strong>
+              <strong>${escapeHtml(capitalize(tIng(r.name)))}</strong>
               <span class="macro-basis">${r.basis}</span>
               <span class="tiny muted" style="margin-left:4px;background:var(--color-bg-secondary,rgba(0,0,0,0.06));padding:2px 5px;border-radius:4px;font-size:10px" title="${isRo ? 'Categorie Manager Stoc' : 'Stock Manager Category'}">${catIcon} ${catLabel}</span>
               ${r.custom ? `<span class="tiny good" style="margin-left:4px">(${isRo ? 'personalizat' : 'custom'})</span>` : ''}
@@ -16162,6 +16739,12 @@ const CUP_DENSITY = {
       const isRo = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
       const nameInp = document.getElementById('macroEditName');
       if (nameInp) nameInp.value = capitalize(row.name);
+      const altInp = document.getElementById('macroEditAltName');
+      if (altInp) {
+        const otherLang = isRo ? 'en' : 'ro';
+        const otherName = tIng(row.name, otherLang);
+        altInp.value = (otherName && otherName.toLowerCase() !== row.name.toLowerCase()) ? capitalize(otherName) : '';
+      }
       const basisEl = document.getElementById('macroEditBasis');
       if (basisEl) basisEl.textContent = isRo ? (row.basis === 'per unit' ? 'per bucată' : 'per 100 g') : row.basis;
       const kInp = document.getElementById('macroEditKcal');
@@ -16301,6 +16884,16 @@ const CUP_DENSITY = {
         }
       }
 
+      const altTransVal = (document.getElementById('macroEditAltName')?.value || '').trim();
+      if (altTransVal && altTransVal.toLowerCase() !== rawNewName.toLowerCase()) {
+        if (isRo || detectLikelyRo(rawNewName)) {
+          saveCustomTranslationPair(altTransVal, rawNewName, false);
+        } else {
+          saveCustomTranslationPair(rawNewName, altTransVal, false);
+        }
+      } else {
+        autoTranslateIngredientAsync(rawNewName);
+      }
       rebuildMacroDatabase();
       saveState();
       buildMacros();
@@ -16393,11 +16986,24 @@ const CUP_DENSITY = {
         const normK = normStockKey(name);
         stockCategoryOverrides[normK] = customStockCat;
       }
+      const altIngVal = (document.getElementById('ingAltName')?.value || '').trim();
+      const isRoCur = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
+      if (altIngVal && altIngVal.toLowerCase() !== name.toLowerCase()) {
+        if (isRoCur || detectLikelyRo(name)) {
+          saveCustomTranslationPair(altIngVal, name, false);
+        } else {
+          saveCustomTranslationPair(name, altIngVal, false);
+        }
+      } else {
+        autoTranslateIngredientAsync(name);
+      }
       applyCustomIngredients();
       saveState();
       buildMacros();
       if (msg) { msg.textContent = `Saved ${name}!`; msg.className = 'tiny good'; }
       document.getElementById('ingName').value = '';
+      const altEl = document.getElementById('ingAltName');
+      if (altEl) altEl.value = '';
     }
 
     /* EATNTRACK.RO INTEGRATION */
@@ -18970,6 +19576,13 @@ const CUP_DENSITY = {
           + `<option value="other">${escapeHtml(otherTitle)}</option>`;
         catSelect.value = currentAisle ? currentAisle.key : 'other';
       }
+      const sfoodAltInp = document.getElementById('sfoodItemAltNameInput');
+      if (sfoodAltInp) {
+        const isRoS = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
+        const otherL = isRoS ? 'en' : 'ro';
+        const altGuess = tIng(item.name, otherL);
+        sfoodAltInp.value = (altGuess && altGuess.toLowerCase() !== String(item.name || '').toLowerCase()) ? capitalize(altGuess) : '';
+      }
 
       const emoji = getIngredientEmoji(item.name);
       if (avatarEmoji) avatarEmoji.textContent = emoji;
@@ -19043,6 +19656,15 @@ const CUP_DENSITY = {
           const prevKey = getAisle(item.name).key;
           if (newCatKey !== prevKey) {
             upsertCustomShopItem(item.name, newCatKey, '', true);
+          }
+        }
+        const sfoodAltVal = (document.getElementById('sfoodItemAltNameInput')?.value || '').trim();
+        if (sfoodAltVal && sfoodAltVal.toLowerCase() !== String(item.name || '').toLowerCase()) {
+          const isRoS = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
+          if (isRoS || detectLikelyRo(item.name)) {
+            saveCustomTranslationPair(sfoodAltVal, item.name, false);
+          } else {
+            saveCustomTranslationPair(item.name, sfoodAltVal, false);
           }
         }
         saveState();
@@ -19270,6 +19892,7 @@ const CUP_DENSITY = {
         category: categoryOf(name)
       });
       recordShoppingHistory(name, qty);
+      autoTranslateIngredientAsync(name);
 
       inp.value = '';
       saveState();
@@ -19525,6 +20148,7 @@ const CUP_DENSITY = {
         emoji: emoji || ''
       };
       customShopItems.unshift(newEntry);
+      autoTranslateIngredientAsync(cleanName);
       saveState();
       if (!silent) {
         renderShopCatalogPage();
@@ -19652,7 +20276,7 @@ const CUP_DENSITY = {
             return `
               <div class="shop-cat-item-row" data-csi-id="${escapeHtml(it.id)}">
                 <span style="font-size:18px;flex-shrink:0">${emoji}</span>
-                <span style="font-weight:600;font-size:var(--text-sm);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(it.name)}</span>
+                <span style="font-weight:600;font-size:var(--text-sm);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(capitalize(tIng(it.name)))}</span>
                 <select class="slot-select native-select shop-csi-cat-select" data-csi-cat="${escapeHtml(it.id)}" style="max-width:138px;padding:4px 6px;font-size:11px">${optionListHtml}</select>
                 <button type="button" class="act-btn small primary shop-csi-add-list" data-csi-add="${escapeHtml(it.name)}" title="Add to Shopping List" style="padding:4px 8px;font-size:11px;white-space:nowrap">+ 🛒</button>
                 <button type="button" class="x-btn shop-csi-del" data-csi-del="${escapeHtml(it.id)}" title="Remove">×</button>
@@ -19701,7 +20325,7 @@ const CUP_DENSITY = {
             return `
               <div class="shop-cat-item-row">
                 <span style="font-size:16px">${getIngredientEmoji(h.name)}</span>
-                <span style="font-size:var(--text-xs);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(h.name)}</span>
+                <span style="font-size:var(--text-xs);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(capitalize(tIng(h.name)))}</span>
                 <select class="slot-select native-select shop-hist-assign-sel" data-hist-assign="${escapeHtml(h.name)}" data-cur-key="${escapeHtml(curKey)}" style="max-width:155px;padding:4px 6px;font-size:11px">${optHtml}</select>
               </div>`;
           }).join('');
@@ -21066,6 +21690,8 @@ const CUP_DENSITY = {
       if (typeof renderWeeklyMacroChart === 'function') renderWeeklyMacroChart();
       if (typeof buildSettings === 'function') buildSettings();
       if (typeof renderBuilderSaved === 'function') renderBuilderSaved();
+      if (typeof renderShopCatalogPage === 'function' && currentTab === 'shop-catalog') renderShopCatalogPage();
+      if (typeof backfillMissingTranslationsAsync === 'function') backfillMissingTranslationsAsync();
     }
 
     /* SETTINGS & BACKUP */
@@ -21255,7 +21881,7 @@ const CUP_DENSITY = {
         v: 2, custom, shopping, shoppingList, customRecipes, deletedBuiltInRecipes: deletedBuiltInRecipeIds,
         editedBuiltInMacros, deletedBuiltInMacros, customIngredients,
         stockCategoryOverrides, settings, stock, packSizes, stores, ticked, meta,
-        fasting, shopGroupByAisle, shoppingHistory, customShopCategories, customShopItems
+        fasting, shopGroupByAisle, shoppingHistory, customShopCategories, customShopItems, customTranslations
       }, null, 2);
       const fn = 'keto-planner-backup-' + new Date().toISOString().slice(0, 10) + '.json';
       if (window.Android && window.Android.shareOrSave) {
@@ -21313,6 +21939,7 @@ const CUP_DENSITY = {
             if (Array.isArray(d.shoppingHistory)) shoppingHistory = d.shoppingHistory;
             if (Array.isArray(d.customShopCategories)) customShopCategories = d.customShopCategories;
             if (Array.isArray(d.customShopItems)) customShopItems = d.customShopItems;
+            if (d.customTranslations && typeof d.customTranslations === 'object') customTranslations = { enToRo: Object.assign({}, d.customTranslations.enToRo || {}), roToEn: Object.assign({}, d.customTranslations.roToEn || {}) };
 
             rebuildMacroDatabase();
             rebuildMap();
@@ -21791,7 +22418,7 @@ const CUP_DENSITY = {
 
     /* IN-APP AUTO-UPDATER SYSTEM (GITHUB RELEASES) */
     const GITHUB_REPO = 'casperikz/KetoPlanner';
-    const FALLBACK_APP_VERSION = '1.3.6';
+    const FALLBACK_APP_VERSION = '1.3.7';
     let currentAppVersion = FALLBACK_APP_VERSION;
     let pendingUpdateApkUrl = null;
 
@@ -21967,6 +22594,24 @@ const CUP_DENSITY = {
 
     /* WHAT'S NEW / POST-UPDATE CHANGELOG ENGINE */
     const APP_CHANGELOG = [
+      {
+        version: '1.3.7',
+        date: '06 Dec 2026',
+        items: {
+          ro: [
+            '🌐 Motor Hibrid de Traducere Bilingvă (EN ↔ RO) pentru ingrediente și articole custom: traduce automat offline combinații precum „Smoked chicken breast” → „Piept de pui afumat” sau „Cow milk” → „Lapte de vacă”',
+            '☁️ Auto-traducere online în fundal cu salvare permanentă în cache local & Cloud Sync pentru orice produs nou adăugat în Macros, Stock sau Shopping List',
+            '✏️ Câmp opțional de traducere manuală + buton „🌐 Auto” în Add/Edit Ingredient și în Item Details din Shopping List',
+            '🥑 Baza de date Macronutrients și Catalogul Custom afișează și caută acum bilingv (EN & RO) în timp real'
+          ],
+          en: [
+            '🌐 Hybrid Bilingual Translation Engine (EN ↔ RO) for custom ingredients & items: instant offline compositional translation (e.g. "Smoked chicken breast" → "Piept de pui afumat", "Cow milk" → "Lapte de vacă")',
+            '☁️ Background online auto-translation with persistent local + Cloud Sync cache for any newly added item across Macros, Stock, and Shopping List',
+            '✏️ Optional manual translation override field + "🌐 Auto" button in Add/Edit Ingredient and Shopping Item Details',
+            '🥑 Macronutrients Database & Custom Shopping Catalog now display and search seamlessly in both languages'
+          ]
+        }
+      },
       {
         version: '1.3.6',
         date: '06 Dec 2026',
@@ -23484,6 +24129,31 @@ const CUP_DENSITY = {
 
       document.getElementById('macroSearch')?.addEventListener('input', renderMacros);
       document.getElementById('ingAddBtn')?.addEventListener('click', saveCustomIngredient);
+      async function runInlineAutoTranslate(srcInputId, dstInputId, btnEl) {
+        const srcVal = (document.getElementById(srcInputId)?.value || '').trim();
+        const dstInp = document.getElementById(dstInputId);
+        if (!srcVal || !dstInp) return;
+        const isRoNow = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
+        const srcLang = detectLikelyRo(srcVal) ? 'ro' : (isRoNow ? 'ro' : 'en');
+        const tgtLang = (srcLang === 'ro') ? 'en' : 'ro';
+        const origBtnTxt = btnEl ? btnEl.textContent : '';
+        if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳...'; }
+        try {
+          const offline = (tgtLang === 'ro') ? translateEnToRoOffline(srcVal.toLowerCase()) : translateRoToEnOffline(srcVal.toLowerCase());
+          if (offline && offline.toLowerCase() !== srcVal.toLowerCase()) {
+            dstInp.value = capitalize(offline);
+          } else {
+            const online = await translateTextOnline(srcVal, srcLang, tgtLang);
+            if (online) dstInp.value = capitalize(online);
+            else showAppToast(isRoNow ? 'Nu s-a putut traduce automat (verifică conexiunea).' : 'Auto-translate unavailable (check internet).');
+          }
+        } finally {
+          if (btnEl) { btnEl.disabled = false; btnEl.textContent = origBtnTxt; }
+        }
+      }
+      document.getElementById('ingAutoTransBtn')?.addEventListener('click', (e) => runInlineAutoTranslate('ingName', 'ingAltName', e.currentTarget));
+      document.getElementById('macroEditAutoTransBtn')?.addEventListener('click', (e) => runInlineAutoTranslate('macroEditName', 'macroEditAltName', e.currentTarget));
+      document.getElementById('sfoodItemAutoTransBtn')?.addEventListener('click', (e) => runInlineAutoTranslate('sfoodItemNameInput', 'sfoodItemAltNameInput', e.currentTarget));
       document.getElementById('stockBrowseMacrosBtn')?.addEventListener('click', () => switchTab('macros'));
 
       // eatntrack.ro search listeners
