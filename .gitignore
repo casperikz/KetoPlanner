@@ -11,3 +11,9 @@ local.properties
 *.bak*
 
 scratch/
+
+keystore.properties
+
+*.jks
+
+*.keystore

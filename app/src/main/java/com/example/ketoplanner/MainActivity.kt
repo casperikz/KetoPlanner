@@ -16,9 +16,11 @@ import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.webkit.WebViewAssetLoader
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -32,8 +34,6 @@ import android.provider.MediaStore
 import androidx.core.content.FileProvider
 import android.util.Base64
 import java.io.File
-import java.io.BufferedReader
-import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -44,6 +44,27 @@ class MainActivity : ComponentActivity() {
     private lateinit var navBarSpacer: View
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
     private var cameraImageUri: Uri? = null
+    private var pendingWebPermissionRequest: android.webkit.PermissionRequest? = null
+    private var pendingFileCaptureRequest: Boolean = false
+
+    private val cameraPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val req = pendingWebPermissionRequest
+        pendingWebPermissionRequest = null
+        if (req != null) {
+            if (granted) {
+                req.grant(arrayOf(android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE))
+            } else {
+                req.deny()
+            }
+            return@registerForActivityResult
+        }
+        if (pendingFileCaptureRequest) {
+            pendingFileCaptureRequest = false
+            launchFileChooserAfterCameraCheck(isImage = true, isCapture = granted, hasCameraPermission = granted)
+        }
+    }
 
     private val filePickerLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -118,9 +139,6 @@ class MainActivity : ComponentActivity() {
                 permissionsToRequest.add(android.Manifest.permission.POST_NOTIFICATIONS)
             }
         }
-        if (checkSelfPermission(android.Manifest.permission.CAMERA) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-            permissionsToRequest.add(android.Manifest.permission.CAMERA)
-        }
         if (permissionsToRequest.isNotEmpty()) {
             requestPermissions(permissionsToRequest.toTypedArray(), 101)
         }
@@ -137,35 +155,69 @@ class MainActivity : ComponentActivity() {
             }
         })
 
-        webView.loadUrl("file:///android_asset/index.html")
+        if (BuildConfig.USE_ASSET_LOADER) {
+            webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
+        } else {
+            webView.loadUrl("file:///android_asset/index.html")
+        }
     }
 
     private fun configureWebView() {
+        val assetLoader = if (BuildConfig.USE_ASSET_LOADER) {
+            WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+                .build()
+        } else {
+            null
+        }
+
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
-            databaseEnabled = true
-            allowFileAccess = true
-            allowContentAccess = true
             useWideViewPort = true
             loadWithOverviewMode = true
             cacheMode = WebSettings.LOAD_DEFAULT
-            mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
             setSupportZoom(false)
             displayZoomControls = false
-            allowFileAccessFromFileURLs = true
-            allowUniversalAccessFromFileURLs = true
+            allowContentAccess = true
+            if (BuildConfig.USE_ASSET_LOADER) {
+                // Hardened WebView settings for Google Play compliance
+                allowFileAccess = false
+                allowFileAccessFromFileURLs = false
+                allowUniversalAccessFromFileURLs = false
+                mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+            } else {
+                // Legacy file:// mode for existing sideloaded GitHub installs
+                @Suppress("DEPRECATION")
+                databaseEnabled = true
+                allowFileAccess = true
+                mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                @Suppress("DEPRECATION")
+                allowFileAccessFromFileURLs = true
+                @Suppress("DEPRECATION")
+                allowUniversalAccessFromFileURLs = true
+            }
         }
 
         webView.addJavascriptInterface(AndroidBridge(this, webView, navBarSpacer), "Android")
 
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): WebResourceResponse? {
+                if (assetLoader != null && request != null) {
+                    return assetLoader.shouldInterceptRequest(request.url)
+                }
+                return super.shouldInterceptRequest(view, request)
+            }
+
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url?.toString() ?: return false
-                if (url.startsWith("file:///android_asset/")) {
+                if (url.startsWith("https://appassets.androidplatform.net/") || url.startsWith("file:///android_asset/")) {
                     return false
                 }
-                // Open external links (e.g. recipe search) in system browser
+                // Open external links (e.g. recipe search, privacy policy) in system browser
                 return try {
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                     startActivity(intent)
@@ -183,7 +235,13 @@ class MainActivity : ComponentActivity() {
                     val resources = request?.resources ?: return@runOnUiThread
                     val cameraRes = android.webkit.PermissionRequest.RESOURCE_VIDEO_CAPTURE
                     if (resources.contains(cameraRes)) {
-                        request.grant(arrayOf(cameraRes))
+                        if (checkSelfPermission(android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                            request.grant(arrayOf(cameraRes))
+                        } else {
+                            pendingWebPermissionRequest?.deny()
+                            pendingWebPermissionRequest = request
+                            cameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
+                        }
                     } else {
                         request.grant(resources)
                     }
@@ -201,68 +259,83 @@ class MainActivity : ComponentActivity() {
 
                 val isImage = fileChooserParams?.acceptTypes?.any { it.contains("image") } == true
                 val isCapture = fileChooserParams?.isCaptureEnabled == true
+                val hasCameraPerm = checkSelfPermission(android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED
 
-                var cameraIntent: Intent? = null
-                if (isImage) {
-                    try {
-                        val imageFile = File(cacheDir, "camera_capture_${System.currentTimeMillis()}.jpg")
-                        val uri = FileProvider.getUriForFile(
-                            this@MainActivity,
-                            "${applicationContext.packageName}.fileprovider",
-                            imageFile
-                        )
-                        cameraImageUri = uri
-                        cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
-                            putExtra(MediaStore.EXTRA_OUTPUT, uri)
-                            clipData = ClipData.newRawUri("", uri)
-                            addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }
-                        val resInfoList = packageManager.queryIntentActivities(cameraIntent, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
-                        for (resolveInfo in resInfoList) {
-                            val packageName = resolveInfo.activityInfo.packageName
-                            grantUriPermission(packageName, uri, Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        }
-                    } catch (e: Exception) {
-                        cameraImageUri = null
-                        cameraIntent = null
-                    }
+                if (isImage && isCapture && !hasCameraPerm) {
+                    pendingFileCaptureRequest = true
+                    cameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
+                    return true
                 }
 
-                if (isCapture && cameraIntent != null) {
-                    return try {
-                        filePickerLauncher.launch(cameraIntent)
-                        true
-                    } catch (e: Exception) {
-                        fileUploadCallback?.onReceiveValue(null)
-                        fileUploadCallback = null
-                        cameraImageUri = null
-                        false
-                    }
-                }
-
-                val galleryIntent = Intent(Intent.ACTION_GET_CONTENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = if (isImage) "image/*" else "*/*"
-                }
-
-                val chooserIntent = Intent(Intent.ACTION_CHOOSER).apply {
-                    putExtra(Intent.EXTRA_INTENT, galleryIntent)
-                    putExtra(Intent.EXTRA_TITLE, if (isImage) "Take Photo or Select Image" else "Select File")
-                    if (cameraIntent != null) {
-                        putExtra(Intent.EXTRA_INITIAL_INTENTS, arrayOf(cameraIntent))
-                    }
-                }
-
-                return try {
-                    filePickerLauncher.launch(chooserIntent)
-                    true
-                } catch (e: Exception) {
-                    fileUploadCallback?.onReceiveValue(null)
-                    fileUploadCallback = null
-                    cameraImageUri = null
-                    false
-                }
+                return launchFileChooserAfterCameraCheck(isImage, isCapture, hasCameraPerm)
             }
+        }
+    }
+
+    private fun launchFileChooserAfterCameraCheck(
+        isImage: Boolean,
+        isCapture: Boolean,
+        hasCameraPermission: Boolean
+    ): Boolean {
+        var cameraIntent: Intent? = null
+        if (isImage && hasCameraPermission) {
+            try {
+                val imageFile = File(cacheDir, "camera_capture_${System.currentTimeMillis()}.jpg")
+                val uri = FileProvider.getUriForFile(
+                    this@MainActivity,
+                    "${applicationContext.packageName}.fileprovider",
+                    imageFile
+                )
+                cameraImageUri = uri
+                cameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
+                    putExtra(MediaStore.EXTRA_OUTPUT, uri)
+                    clipData = ClipData.newRawUri("", uri)
+                    addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                val resInfoList = packageManager.queryIntentActivities(cameraIntent, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+                for (resolveInfo in resInfoList) {
+                    val packageName = resolveInfo.activityInfo.packageName
+                    grantUriPermission(packageName, uri, Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+            } catch (e: Exception) {
+                cameraImageUri = null
+                cameraIntent = null
+            }
+        }
+
+        if (isCapture && cameraIntent != null) {
+            return try {
+                filePickerLauncher.launch(cameraIntent)
+                true
+            } catch (e: Exception) {
+                fileUploadCallback?.onReceiveValue(null)
+                fileUploadCallback = null
+                cameraImageUri = null
+                false
+            }
+        }
+
+        val galleryIntent = Intent(Intent.ACTION_GET_CONTENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = if (isImage) "image/*" else "*/*"
+        }
+
+        val chooserIntent = Intent(Intent.ACTION_CHOOSER).apply {
+            putExtra(Intent.EXTRA_INTENT, galleryIntent)
+            putExtra(Intent.EXTRA_TITLE, if (isImage) "Take Photo or Select Image" else "Select File")
+            if (cameraIntent != null) {
+                putExtra(Intent.EXTRA_INITIAL_INTENTS, arrayOf(cameraIntent))
+            }
+        }
+
+        return try {
+            filePickerLauncher.launch(chooserIntent)
+            true
+        } catch (e: Exception) {
+            fileUploadCallback?.onReceiveValue(null)
+            fileUploadCallback = null
+            cameraImageUri = null
+            false
         }
     }
 
@@ -286,35 +359,6 @@ class MainActivity : ComponentActivity() {
         (webView.parent as? ViewGroup)?.removeView(webView)
         webView.destroy()
         super.onDestroy()
-    }
-
-    fun installDownloadedApk(apkFile: File) {
-        try {
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                if (!packageManager.canRequestPackageInstalls()) {
-                    val intent = Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
-                        data = Uri.parse("package:$packageName")
-                    }
-                    startActivity(intent)
-                    Toast.makeText(this, "Activează 'Permite din această sursă', apoi apasă din nou pe actualizare", Toast.LENGTH_LONG).show()
-                    return
-                }
-            }
-
-            val apkUri: Uri = FileProvider.getUriForFile(
-                this,
-                "${applicationContext.packageName}.fileprovider",
-                apkFile
-            )
-            val installIntent = Intent(Intent.ACTION_VIEW).apply {
-                setDataAndType(apkUri, "application/vnd.android.package-archive")
-                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            startActivity(installIntent)
-        } catch (e: Exception) {
-            Toast.makeText(this, "Eroare la deschiderea instalatorului: ${e.message}", Toast.LENGTH_LONG).show()
-        }
     }
 
     class AndroidBridge(
@@ -584,80 +628,11 @@ class MainActivity : ComponentActivity() {
         }
 
         @JavascriptInterface
+        fun isSelfUpdateEnabled(): Boolean = ApkUpdater.isEnabled()
+
+        @JavascriptInterface
         fun downloadAndInstallApk(apkUrl: String) {
-            activity.runOnUiThread {
-                Toast.makeText(activity, "Descărcare actualizare în curs...", Toast.LENGTH_SHORT).show()
-            }
-            Thread {
-                var conn: HttpURLConnection? = null
-                try {
-                    var currentUrl = apkUrl
-                    var redirects = 0
-                    while (redirects < 6) {
-                        val url = URL(currentUrl)
-                        conn = url.openConnection() as HttpURLConnection
-                        conn.instanceFollowRedirects = true
-                        conn.connectTimeout = 15000
-                        conn.readTimeout = 40000
-                        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Android; Mobile)")
-                        val respCode = conn.responseCode
-                        if (respCode in 301..308) {
-                            val newLoc = conn.getHeaderField("Location")
-                            if (!newLoc.isNullOrEmpty()) {
-                                currentUrl = if (newLoc.startsWith("http")) newLoc else URL(url, newLoc).toString()
-                                conn.disconnect()
-                                redirects++
-                                continue
-                            }
-                        }
-                        break
-                    }
-
-                    val contentLength = conn?.contentLength?.toLong() ?: -1L
-                    val updateDir = File(activity.cacheDir, "apk_updates")
-                    if (!updateDir.exists()) updateDir.mkdirs()
-                    val apkFile = File(updateDir, "KetoPlanner_update.apk")
-                    if (apkFile.exists()) apkFile.delete()
-
-                    val inputStream = conn?.inputStream ?: throw Exception("Nu s-a putut deschide fluxul de descărcare")
-                    inputStream.use { input ->
-                        apkFile.outputStream().use { output ->
-                            val buffer = ByteArray(8192)
-                            var bytesRead: Int
-                            var totalRead = 0L
-                            var lastPercent = -1
-                            while (input.read(buffer).also { bytesRead = it } != -1) {
-                                output.write(buffer, 0, bytesRead)
-                                totalRead += bytesRead
-                                if (contentLength > 0) {
-                                    val percent = ((totalRead * 100) / contentLength).toInt()
-                                    if (percent != lastPercent) {
-                                        lastPercent = percent
-                                        activity.runOnUiThread {
-                                            webView.evaluateJavascript("if (typeof onApkDownloadProgress === 'function') onApkDownloadProgress($percent);", null)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    activity.runOnUiThread {
-                        webView.evaluateJavascript("if (typeof onApkDownloadComplete === 'function') onApkDownloadComplete();", null)
-                        if (activity is MainActivity) {
-                            activity.installDownloadedApk(apkFile)
-                        }
-                    }
-                } catch (e: Exception) {
-                    val errMsg = (e.message ?: "Eroare descărcare").replace("\"", "\\\"").replace("\n", " ")
-                    activity.runOnUiThread {
-                        webView.evaluateJavascript("if (typeof onApkDownloadError === 'function') onApkDownloadError(\"$errMsg\");", null)
-                        Toast.makeText(activity, "Eroare descărcare: $errMsg", Toast.LENGTH_LONG).show()
-                    }
-                } finally {
-                    conn?.disconnect()
-                }
-            }.start()
+            ApkUpdater.downloadAndInstall(activity, webView, apkUrl)
         }
     }
 }

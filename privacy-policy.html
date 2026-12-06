@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Keto Planner</title>
+  <style>
+    :root {
+      --primary: #01696F;
+      --primary-dark: #014D52;
+      --bg: #F6F7F4;
+      --surface: #FFFFFF;
+      --text: #1F2421;
+      --muted: #58635E;
+      --border: #E2E6E2;
+      --accent-soft: #E6F4F4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141412;
+        --surface: #1D1C19;
+        --text: #F2F2EE;
+        --muted: #A9B2AE;
+        --border: #31302B;
+        --accent-soft: #143235;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #FFFFFF;
+      padding: 36px 20px 30px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+    .lang-bar {
+      display: inline-flex;
+      gap: 8px;
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      padding: 6px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+    }
+    main {
+      max-width: 820px;
+      margin: -18px auto 48px;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 26px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    }
+    h2 {
+      color: var(--primary);
+      margin-top: 26px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h2:first-of-type { margin-top: 6px; }
+    p, li { color: var(--text); font-size: 0.97rem; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    .disclaimer-box {
+      border-left: 4px solid var(--primary);
+      background: var(--accent-soft);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+    }
+    a { color: var(--primary); }
+    .hidden { display: none; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🥑 Keto Planner</h1>
+    <p id="headerSubtitle">Privacy Policy &amp; Data Safety Information</p>
+    <div class="lang-bar" role="tablist" aria-label="Language">
+      <button id="btnEn" class="lang-btn active" type="button" onclick="setLang('en')">English</button>
+      <button id="btnRo" class="lang-btn" type="button" onclick="setLang('ro')">Română</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ENGLISH VERSION -->
+    <article id="contentEn" class="card">
+      <div class="meta">
+        <div><strong>Application:</strong> Keto Planner (<code>app.ketoplanner.mobile</code>)</div>
+        <div><strong>Last Updated:</strong> December 6, 2026</div>
+      </div>
+
+      <p>
+        Keto Planner is designed with a <strong>privacy-first, local-first</strong> architecture. You can use the entire meal planner, recipe library, nutrition calculator, pantry stock manager, shopping list, and fasting timer without creating an account or providing personal contact details.
+      </p>
+
+      <h2>1. Data Stored Locally on Your Device</h2>
+      <p>By default, all data you create in Keto Planner stays exclusively on your device's private application storage (WebView <code>localStorage</code>):</p>
+      <ul>
+        <li>Weekly meal plans, custom recipes, and custom ingredient nutrition entries</li>
+        <li>Pantry, fridge, and freezer inventory status and shopping lists</li>
+        <li>Personal daily nutrition targets (calories, protein, fat, net carbs)</li>
+        <li>Optional intermittent fasting schedule logs and personal wellness/weight notes</li>
+        <li>App preferences (language, theme, pack sizes, store notes, custom ingredient translations)</li>
+      </ul>
+
+      <h2>2. Optional Household Live Cloud Sync (Firebase Firestore)</h2>
+      <p>
+        Keto Planner includes an <strong>optional</strong> Household Cloud Sync feature that lets two or more devices share a meal plan, stock inventory, and shopping list using a randomly generated household code (e.g., <code>KETO-XXXX</code>).
+      </p>
+      <ul>
+        <li>Cloud Sync is <strong>disabled by default</strong> (Local Mode). No data is sent to the cloud unless you explicitly create or join a household code.</li>
+        <li>When enabled, synced planner/recipe/stock/shopping data is transmitted over encrypted HTTPS/TLS to Google Cloud Firestore solely to keep your linked devices synchronized.</li>
+        <li>You may disconnect at any time from the <em>Cloud Share &amp; Sync</em> screen to immediately stop cloud synchronization.</li>
+      </ul>
+
+      <h2>3. Device Permissions &amp; How They Are Used</h2>
+      <ul>
+        <li><strong>Camera (Optional, On-Demand):</strong> Requested only when you choose to scan a food barcode or capture a recipe/meal photo. Camera frames for barcode scanning and OCR are processed on your device and are never uploaded to developer servers.</li>
+        <li><strong>Notifications (Optional):</strong> Used only to display local intermittent fasting reminders if you enable fasting alerts.</li>
+        <li><strong>Internet Access:</strong> Used only when you voluntarily use online features (optional Cloud Sync, barcode nutrition lookup, recipe URL import, or custom ingredient translation).</li>
+      </ul>
+
+      <h2>4. Third-Party Services Used on User Action</h2>
+      <ul>
+        <li><strong>Google Firebase Firestore:</strong> Only if you activate Household Cloud Sync or seed the shared macro database. Subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+        <li><strong>Open Food Facts:</strong> When you scan a barcode, only the numeric barcode is queried via HTTPS against <code>world.openfoodfacts.org</code> to retrieve public product nutrition facts.</li>
+        <li><strong>Translation Endpoints:</strong> When you add a custom ingredient name and online auto-translation is triggered, only that short ingredient phrase (e.g., "Smoked chicken breast") is sent over HTTPS to translation APIs (Google Translate / MyMemory) so the translated label can be cached locally.</li>
+        <li><strong>Recipe URL Import:</strong> When you paste a recipe webpage link, the app fetches that specific URL to extract recipe text for your local library.</li>
+      </ul>
+
+      <h2>5. No Ads, No Tracking, No Data Sale</h2>
+      <p>
+        Keto Planner contains <strong>no third-party advertising SDKs</strong>, <strong>no behavioral analytics or ad-tracking identifiers</strong>, and we <strong>never sell, rent, or trade</strong> your personal data to any third party.
+      </p>
+
+      <h2>6. Health &amp; Nutrition Disclaimer</h2>
+      <div class="disclaimer-box">
+        Keto Planner is a personal meal-planning, grocery-organizing, and nutritional tracking tool provided strictly for general informational purposes. It is <strong>not a medical device</strong> and does not provide medical advice, diagnosis, treatment, or disease prevention. Always consult a qualified healthcare professional before making significant dietary or fasting changes.
+      </div>
+
+      <h2>7. Data Retention &amp; Deletion</h2>
+      <ul>
+        <li><strong>Local Data:</strong> You can delete all local data at any time by clearing the app's storage in Android Settings or uninstalling Keto Planner.</li>
+        <li><strong>Cloud Sync Data:</strong> Disconnect from your Household Code in the app. To request permanent deletion of a specific Household Cloud Sync room from Firestore, contact us using the support channel below and include your household code.</li>
+      </ul>
+
+      <h2>8. Children's Privacy</h2>
+      <p>
+        Keto Planner is a general-audience meal planning application and is not directed to children under 13. We do not knowingly collect personal information from children.
+      </p>
+
+      <h2>9. Changes to This Policy &amp; Contact</h2>
+      <p>
+        We may update this Privacy Policy as features evolve; any updates will be reflected by the "Last Updated" date above. For privacy questions or data deletion requests, please open a request on our official repository:
+        <a href="https://github.com/casperikz/KetoPlanner/issues" target="_blank" rel="noopener noreferrer">github.com/casperikz/KetoPlanner/issues</a>.
+      </p>
+    </article>
+
+    <!-- ROMANIAN VERSION -->
+    <article id="contentRo" class="card hidden">
+      <div class="meta">
+        <div><strong>Aplicație:</strong> Keto Planner (<code>app.ketoplanner.mobile</code>)</div>
+        <div><strong>Ultima actualizare:</strong> 6 Decembrie 2026</div>
+      </div>
+
+      <p>
+        Keto Planner este construit pe o arhitectură <strong>local-first, orientată spre confidențialitate</strong>. Poți folosi planificatorul de mese, biblioteca de rețete, calculatorul de macronutrienți, stocul din cămară/frigider, lista de cumpărături și cronometrul de post intermitent fără a-ți crea un cont și fără a introduce date personale de contact.
+      </p>
+
+      <h2>1. Date stocate local pe dispozitivul tău</h2>
+      <p>În mod implicit, toate datele pe care le introduci în Keto Planner rămân exclusiv în spațiul privat al aplicației pe dispozitivul tău (<code>localStorage</code>):</p>
+      <ul>
+        <li>Meniurile săptămânale, rețetele personalizate și ingredientele adăugate manual</li>
+        <li>Stocul din cămară, frigider și congelator, precum și listele și istoricul de cumpărături</li>
+        <li>Obiectivele personale zilnice (calorii, proteine, grăsimi, carbohidrați neți)</li>
+        <li>Jurnalul opțional de post intermitent și notițele personale de greutate/măsurători</li>
+        <li>Preferințele aplicației (limbă, temă vizuală, mărimi de ambalaje, note de magazin, traduceri custom)</li>
+      </ul>
+
+      <h2>2. Sincronizare Cloud Opțională în Familie (Firebase Firestore)</h2>
+      <p>
+        Keto Planner include o funcție <strong>opțională</strong> de sincronizare live în cloud care permite partajarea meniului, stocului și listei de cumpărături între două sau mai multe dispozitive printr-un cod generat aleatoriu (ex. <code>KETO-XXXX</code>).
+      </p>
+      <ul>
+        <li>Sincronizarea Cloud este <strong>dezactivată implicit</strong> (Mod Local). Nicio dată nu părăsește telefonul decât dacă creezi sau te conectezi explicit la un cod de familie.</li>
+        <li>Când este activată, datele planificatorului/stocului/listei sunt transmise criptat prin HTTPS/TLS către Google Cloud Firestore exclusiv pentru sincronizarea între dispozitivele conectate.</li>
+        <li>Te poți deconecta oricând din secțiunea <em>Sincronizare Live Cloud</em> pentru a opri imediat sincronizarea.</li>
+      </ul>
+
+      <h2>3. Permisiuni ale dispozitivului și scopul lor</h2>
+      <ul>
+        <li><strong>Cameră (Opțional, la cerere):</strong> Solicitată exclusiv atunci când alegi să scanezi un cod de bare alimentar sau să fotografiezi o rețetă. Procesarea imaginilor pentru scanare și OCR are loc pe dispozitiv, iar fotografiile nu sunt încărcate pe serverele dezvoltatorului.</li>
+        <li><strong>Notificări (Opțional):</strong> Folosite exclusiv pentru alertele locale ale cronometrului de post intermitent, dacă le activezi.</li>
+        <li><strong>Acces la Internet:</strong> Folosit doar când utilizezi voluntar funcții online (Sincronizare Cloud opțională, căutare cod de bare, import rețetă din URL sau traducere automată a ingredientelor).</li>
+      </ul>
+
+      <h2>4. Servicii terțe utilizate la acțiunea utilizatorului</h2>
+      <ul>
+        <li><strong>Google Firebase Firestore:</strong> Doar dacă activezi sincronizarea în familie. Supus <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Politicii de Confidențialitate Google</a>.</li>
+        <li><strong>Open Food Facts:</strong> La scanarea unui cod de bare, doar codul numeric este trimis prin HTTPS către <code>world.openfoodfacts.org</code> pentru a obține valorile nutriționale publice ale produsului.</li>
+        <li><strong>Servicii de Traducere:</strong> Când adaugi un ingredient personalizat și se declanșează traducerea automată, doar denumirea scurtă a ingredientului (ex. „Smoked chicken breast”) este trimisă prin HTTPS către API-uri de traducere (Google Translate / MyMemory) pentru a salva traducerea în cache-ul local.</li>
+        <li><strong>Import rețetă din URL:</strong> Când introduci un link de rețetă, aplicația accesează acel URL public pentru a extrage textul rețetei în biblioteca ta locală.</li>
+      </ul>
+
+      <h2>5. Fără reclame, fără tracking, fără vânzare de date</h2>
+      <p>
+        Keto Planner <strong>nu conține reclame</strong>, <strong>nu include SDK-uri de urmărire publicitară sau analiză comportamentală</strong> și <strong>nu vinde sau nu distribuie niciodată</strong> datele tale către terți.
+      </p>
+
+      <h2>6. Declinarea răspunderii medicale</h2>
+      <div class="disclaimer-box">
+        Keto Planner este un instrument personal de planificare a meselor, organizare a cumpărăturilor și urmărire nutrițională, oferit exclusiv în scop informativ. <strong>Nu este un dispozitiv medical</strong> și nu oferă sfaturi medicale, diagnostic, tratament sau prevenție. Consultă întotdeauna un medic sau un specialist înainte de a face schimbări alimentare majore ori de a începe postul intermitent.
+      </div>
+
+      <h2>7. Păstrarea și ștergerea datelor</h2>
+      <ul>
+        <li><strong>Date locale:</strong> Poți șterge integral datele locale oricând din Setări Android → Aplicații → Keto Planner → Șterge datele, sau prin dezinstalarea aplicației.</li>
+        <li><strong>Date sincronizate în Cloud:</strong> Deconectează-te din aplicație de la codul de familie. Pentru a solicita ștergerea definitivă a unei camere de sincronizare din Firestore, contactează-ne prin canalul de suport de mai jos menționând codul respectiv.</li>
+      </ul>
+
+      <h2>8. Confidențialitatea copiilor</h2>
+      <p>
+        Keto Planner este o aplicație de planificare culinară destinată publicului larg și nu se adresează copiilor sub 13 ani. Nu colectăm cu bună știință informații personale de la copii.
+      </p>
+
+      <h2>9. Modificări ale politicii &amp; Contact</h2>
+      <p>
+        Putem actualiza această Politică de Confidențialitate pe măsură ce aplicația evoluează; data ultimei modificări va fi actualizată mai sus. Pentru întrebări privind confidențialitatea sau solicitări de ștergere a datelor, ne poți contacta prin pagina oficială:
+        <a href="https://github.com/casperikz/KetoPlanner/issues" target="_blank" rel="noopener noreferrer">github.com/casperikz/KetoPlanner/issues</a>.
+      </p>
+    </article>
+
+    <footer>
+      &copy; 2026 Keto Planner &middot; Open &amp; Privacy-First Nutrition Planning
+    </footer>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      var isRo = (lang === 'ro');
+      document.getElementById('contentEn').classList.toggle('hidden', isRo);
+      document.getElementById('contentRo').classList.toggle('hidden', !isRo);
+      document.getElementById('btnEn').classList.toggle('active', !isRo);
+      document.getElementById('btnRo').classList.toggle('active', isRo);
+      document.getElementById('headerSubtitle').textContent = isRo
+        ? 'Politica de Confidențialitate & Siguranța Datelor'
+        : 'Privacy Policy & Data Safety Information';
+      document.documentElement.lang = lang;
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('ro')) {
+      setLang('ro');
+    }
+  </script>
+</body>
+</html>

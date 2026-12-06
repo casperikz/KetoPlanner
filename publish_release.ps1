@@ -114,11 +114,11 @@ $gradleContent = $gradleContent -replace 'versionCode\s*=\s*\d+', "versionCode =
 $gradleContent = $gradleContent -replace 'versionName\s*=\s*"[^"]+"', "versionName = `"$newVersion`""
 Set-Content -Path $BuildGradle -Value $gradleContent -NoNewline
 
-# 5. Build APK
-Write-Host "-> Building Android APK with Gradle..." -ForegroundColor Cyan
+# 5. Build GitHub flavor APK (retains sideload auto-updater and com.example.ketoplanner ID)
+Write-Host "-> Building Android APK (github flavor) with Gradle..." -ForegroundColor Cyan
 Push-Location $RepoDir
 try {
-    & $Gradlew assembleDebug
+    & $Gradlew assembleGithubDebug
     if ($LASTEXITCODE -ne 0) {
         throw "Gradle build failed with exit code $LASTEXITCODE"
     }
@@ -126,7 +126,7 @@ try {
     Pop-Location
 }
 
-$builtApk = Join-Path $RepoDir "app\build\outputs\apk\debug\app-debug.apk"
+$builtApk = Join-Path $RepoDir "app\build\outputs\apk\github\debug\app-github-debug.apk"
 if (-not (Test-Path $builtApk)) {
     throw "Built APK not found at $builtApk"
 }

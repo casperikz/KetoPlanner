@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -5539,6 +5539,7 @@
             <button id="checkAppUpdateBtn" class="act-btn primary small" type="button" style="white-space:nowrap"><span data-i18n="settings_update_btn">🔍 Check for Updates</span></button>
           </div>
         </div>
+        <p id="playStoreUpdateHint" class="tiny muted hidden" style="margin:6px 0 0 0" data-i18n="settings_update_play_hint">Updates are managed automatically via Google Play.</p>
         <span id="updateSettingsStatusMsg" class="tiny muted"></span>
       </div>
 
@@ -5563,6 +5564,14 @@
           <button id="printBtn" class="act-btn" type="button"><span data-i18n="settings_print_btn">Print / PDF</span></button>
         </div>
         <span id="ioMsg" class="tiny"></span>
+      </div>
+
+      <div class="settings-group" id="settingsLegalPanel">
+        <h3 data-i18n="settings_legal_title">Privacy &amp; Disclaimer</h3>
+        <p class="muted tiny" style="line-height:1.45" data-i18n="settings_legal_disclaimer">Keto Planner is a personal meal planning and nutrition tracking tool for informational purposes only. It is not medical advice and does not diagnose, treat, cure, or prevent any disease. Consult a healthcare professional before making significant dietary changes.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
+          <a id="privacyPolicyLink" class="act-btn small" href="https://casperikz.github.io/KetoPlanner/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span data-i18n="settings_privacy_policy_btn">🔒 Privacy Policy</span></a>
+        </div>
       </div>
     </section>
 
@@ -7669,6 +7678,10 @@ const I18N = {
     settings_update_title: "App Updates",
     settings_update_current: "Current version:",
     settings_update_btn: "🔍 Check for Updates",
+    settings_update_play_hint: "Updates are managed automatically via Google Play.",
+    settings_legal_title: "Privacy & Disclaimer",
+    settings_legal_disclaimer: "Keto Planner is a personal meal planning and nutrition tracking tool for informational purposes only. It is not medical advice and does not diagnose, treat, cure, or prevent any disease. Consult a healthcare professional before making significant dietary changes.",
+    settings_privacy_policy_btn: "🔒 Privacy Policy",
     update_modal_title: "Update Available!",
     update_downloading: "Downloading update...",
     update_btn_later: "Later",
@@ -8277,6 +8290,10 @@ const I18N = {
     settings_update_title: "Actualizări Aplicație",
     settings_update_current: "Versiunea curentă:",
     settings_update_btn: "🔍 Verifică actualizări",
+    settings_update_play_hint: "Actualizările sunt gestionate automat prin Google Play.",
+    settings_legal_title: "Confidențialitate & Termeni",
+    settings_legal_disclaimer: "Keto Planner este un instrument personal de planificare a meselor și monitorizare nutrițională, exclusiv în scop informativ. Nu reprezintă sfat medical și nu diagnostichează, tratează sau previne afecțiuni. Consultați un medic înainte de modificări alimentare majore.",
+    settings_privacy_policy_btn: "🔒 Politica de Confidențialitate",
     update_modal_title: "Actualizare disponibilă!",
     update_downloading: "Se descarcă actualizarea...",
     update_btn_later: "Mai târziu",
@@ -22445,8 +22462,21 @@ const CUP_DENSITY = {
       return 0;
     }
 
+    function isPlayStoreBuild() {
+      return !!(window.Android && typeof window.Android.isSelfUpdateEnabled === 'function' && !window.Android.isSelfUpdateEnabled());
+    }
+
+    function isSelfUpdateAllowed() {
+      if (!window.Android) return false;
+      if (typeof window.Android.isSelfUpdateEnabled === 'function') {
+        return !!window.Android.isSelfUpdateEnabled();
+      }
+      return typeof window.Android.downloadAndInstallApk === 'function';
+    }
+
     async function checkForUpdates(manual = false) {
-      const isAndroidApp = !!(window.Android && typeof window.Android.downloadAndInstallApk === 'function');
+      if (isPlayStoreBuild()) return;
+      const isAndroidApp = isSelfUpdateAllowed();
       if (!isAndroidApp && !manual) return;
       currentAppVersion = getLocalAppVersion();
       const verLabel = document.getElementById('currentAppVersionLabel');
@@ -22505,8 +22535,7 @@ const CUP_DENSITY = {
     }
 
     function showUpdateModal(tag, notes, apkUrl) {
-      const isAndroidApp = !!(window.Android && typeof window.Android.downloadAndInstallApk === 'function');
-      if (!isAndroidApp) return;
+      if (!isSelfUpdateAllowed()) return;
       pendingUpdateApkUrl = apkUrl;
       const modal = document.getElementById('appUpdateModal');
       const verEl = document.getElementById('updateModalVer');
@@ -22545,7 +22574,7 @@ const CUP_DENSITY = {
     }
 
     function startAppUpdate() {
-      if (!pendingUpdateApkUrl) return;
+      if (!isSelfUpdateAllowed() || !pendingUpdateApkUrl) return;
       const progressWrap = document.getElementById('updateProgressWrap');
       const progressBar = document.getElementById('updateProgressBar');
       const progressText = document.getElementById('updateProgressText');
@@ -24821,7 +24850,14 @@ const CUP_DENSITY = {
       checkTutorialFirstBoot();
 
       // App Updater Wiring
-      document.getElementById('checkAppUpdateBtn')?.addEventListener('click', () => checkForUpdates(true));
+      if (isPlayStoreBuild()) {
+        const updBtn = document.getElementById('checkAppUpdateBtn');
+        if (updBtn) updBtn.classList.add('hidden');
+        const playHint = document.getElementById('playStoreUpdateHint');
+        if (playHint) playHint.classList.remove('hidden');
+      } else {
+        document.getElementById('checkAppUpdateBtn')?.addEventListener('click', () => checkForUpdates(true));
+      }
       document.getElementById('updateInstallBtn')?.addEventListener('click', startAppUpdate);
       document.getElementById('updateLaterBtn')?.addEventListener('click', closeUpdateModal);
       document.getElementById('updateModalCloseBtn')?.addEventListener('click', closeUpdateModal);
@@ -24840,7 +24876,9 @@ const CUP_DENSITY = {
       });
       checkPostUpdateChangelog();
 
-      setTimeout(() => checkForUpdates(false), 2500);
+      if (!isPlayStoreBuild()) {
+        setTimeout(() => checkForUpdates(false), 2500);
+      }
     });
 
     window.addEventListener('beforeunload', saveState);
