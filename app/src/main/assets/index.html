@@ -887,9 +887,100 @@
     .planner-action-btn {
       font-size: 11px !important;
       padding: 4px 8px !important;
-      height: 30px !important;
+      height: 36px !important;
       font-weight: 600 !important;
       border-radius: var(--radius-md) !important;
+    }
+    .planner-suggest-btn {
+      height: 36px !important;
+      padding: 2px 10px !important;
+      font-size: 11px !important;
+      line-height: 1.12 !important;
+      text-align: center !important;
+      white-space: normal !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0;
+    }
+    .planner-icon-btn {
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0;
+    }
+    .gen-shop-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      width: 100%;
+    }
+    .gen-shop-row .slot-select {
+      flex: 1;
+      min-width: 0;
+      width: auto !important;
+      padding: 5px 18px 5px 6px !important;
+      font-size: 11.5px !important;
+      height: 34px;
+    }
+    .gen-shop-dash {
+      font-weight: 700;
+      color: var(--color-text-muted);
+      font-size: 13px;
+      flex-shrink: 0;
+      padding: 0 1px;
+    }
+    .gen-shop-serv {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .gen-shop-serv input {
+      width: 38px !important;
+      height: 34px;
+      padding: 3px 4px !important;
+      text-align: center;
+      font-size: 12px !important;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface-2);
+      color: var(--color-text);
+    }
+    .macro-icon-input {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 0 6px;
+      min-width: 0;
+    }
+    .macro-icon-input span {
+      font-size: 13px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .macro-icon-input input {
+      border: none !important;
+      background: transparent !important;
+      padding: 7px 2px !important;
+      width: 100%;
+      min-width: 0;
+      font-size: 12px !important;
+      box-shadow: none !important;
+    }
+    .macro-icon-input:focus-within {
+      border-color: var(--color-primary);
     }
 
     /* Planner Meals - Flattened & Full Width */
@@ -2021,13 +2112,48 @@
       background: var(--color-surface-2);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
-      padding: 8px 10px;
-      margin: 4px 0 2px 0;
+      padding: 6px 10px;
+      margin: 2px 0;
     }
-    .recipe-kcal-preset.active {
-      background: var(--color-primary) !important;
-      color: #ffffff !important;
-      border-color: var(--color-primary) !important;
+    .recipe-kcal-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .recipe-kcal-slider {
+      flex: 1;
+      margin: 0;
+      height: 22px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+    }
+    .recipe-kcal-slider.inactive {
+      opacity: 0.45;
+    }
+    .recipe-kcal-reset-icon {
+      width: 28px !important;
+      height: 28px !important;
+      min-width: 28px !important;
+      min-height: 28px !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 50% !important;
+      flex-shrink: 0;
+    }
+    .recipe-kcal-reset-icon.inactive {
+      opacity: 0.4;
+    }
+    .recipe-kcal-hint-single {
+      margin-top: 2px;
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 10.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .shop-catalog-card {
       background: var(--color-surface);
@@ -3173,11 +3299,13 @@
     .barcode-camera-viewport {
       position: relative;
       width: 100%;
-      height: 220px;
+      height: 240px;
+      min-height: 220px;
+      flex-shrink: 0;
       background: #000;
       border-radius: var(--radius-md);
       overflow: hidden;
-      margin-top: 8px;
+      margin-top: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3581,10 +3709,13 @@
       cursor: pointer;
     }
 
-    /* Recipe Builder Autocomplete Suggestions */
+    /* Recipe Builder Autocomplete Suggestions (Matches Stock Manager dropdown) */
+    .bld-row {
+      position: relative;
+    }
     .bld-name-wrap {
       position: relative;
-      flex: 2;
+      flex: 1;
       min-width: 0;
     }
     .bld-suggestions {
@@ -3592,18 +3723,18 @@
       top: calc(100% + 4px);
       left: 0;
       right: 0;
-      max-height: 200px;
+      max-height: 240px;
       overflow-y: auto;
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
-      z-index: 1000;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      z-index: 1200;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
     }
     .bld-sug-item {
-      padding: 7px 10px;
+      padding: 9px 12px;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
@@ -3620,18 +3751,19 @@
       background: var(--color-surface-offset);
     }
     .bld-sug-name {
+      display: block;
       font-size: var(--text-sm);
       color: var(--color-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      word-break: break-word;
       text-transform: capitalize;
     }
     .bld-sug-macro {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--color-text-muted);
-      white-space: nowrap;
-      flex-shrink: 0;
+      white-space: normal;
+      line-height: 1.3;
+      margin-top: 2px;
     }
 
     /* Fasting Tracker Widget */
@@ -4705,18 +4837,22 @@
           </div>
         </div>
 
-        <div class="planner-toolbar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 8px;flex-wrap:wrap">
-          <div style="display:flex;align-items:center;gap:6px">
-            <label for="plannerStartDate" style="display:inline-flex;align-items:center;gap:4px;font-size:var(--text-xs);font-weight:700;color:var(--color-text);cursor:pointer;margin:0">
-              <span>📅</span>
-              <span data-i18n="planner_start_date">Start Date:</span>
-            </label>
-            <input type="date" id="plannerStartDate" class="search" style="padding:4px 8px;font-size:var(--text-xs);width:auto;min-height:36px;height:36px;margin:0;cursor:pointer">
+        <div class="planner-toolbar" style="display:flex;align-items:center;gap:6px;margin:4px 0 8px;flex-wrap:nowrap">
+          <div style="display:flex;align-items:center;gap:5px;flex:1;min-width:0">
+            <label for="plannerStartDate" title="Start Date" data-i18n-title="planner_start_date" style="display:inline-flex;align-items:center;font-size:15px;cursor:pointer;margin:0;flex-shrink:0">📅</label>
+            <input type="date" id="plannerStartDate" class="search" title="Start Date" data-i18n-title="planner_start_date" style="padding:4px 6px;font-size:12px;width:100%;max-width:146px;min-width:112px;min-height:36px;height:36px;margin:0;cursor:pointer">
           </div>
-          <div style="display:flex;align-items:center;gap:6px">
-            <button id="suggestFromStockBtn" class="act-btn primary small planner-action-btn" type="button"><span data-i18n="planner_suggest_meals">💡 Suggest Meals</span></button>
-            <button id="clearAllPlannerBtn" class="act-btn small planner-action-btn" type="button"><span data-i18n="planner_clear_all">Clear all</span></button>
-          </div>
+          <button id="suggestFromStockBtn" class="act-btn primary small planner-suggest-btn" type="button"><span data-i18n="planner_suggest_meals_2line">✨ Suggest<br>Meals</span></button>
+          <button id="clearAllPlannerBtn" class="act-btn small planner-icon-btn" type="button" title="Clear all" data-i18n-title="planner_clear_all" aria-label="Clear all">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 4l-5.5 5.5"/>
+              <path d="M11 8.5l4.5 4.5"/>
+              <path d="M14.5 14L9 19.5c-2.2-1.2-4-3-5.2-5.2L9.5 8.8c1.4-.9 3.3-.8 4.6.5l.9.9c1.3 1.3 1.4 3.2.5 4.6z"/>
+              <path d="M6.5 17.5l2-2"/>
+              <circle cx="5" cy="7" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="3.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
         </div>
 
         <!-- Day Selector Pills -->
@@ -4726,48 +4862,41 @@
         <div id="customDays" class="stack"></div>
 
         <!-- Generate Shopping List range -->
-        <div class="panel stack" style="margin-top:var(--space-2)">
-          <div class="section-title">
-            <div>
-              <h3 data-i18n="planner_gen_shop_title">Generate Shopping List</h3>
-              <p class="muted small" data-i18n="planner_gen_shop_desc">Add grocery ingredients for selected days directly into your Shopping List.</p>
-            </div>
+        <div class="panel stack" style="margin-top:var(--space-2);padding:10px 12px;gap:8px">
+          <div>
+            <h3 style="margin:0 0 2px;font-size:14px" data-i18n="planner_gen_shop_title">Generate Shopping List</h3>
+            <p class="muted tiny" style="margin:0" data-i18n="planner_gen_shop_desc">Add grocery ingredients for selected days directly into your Shopping List.</p>
           </div>
-          <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
-            <span data-i18n="planner_from_day">From</span>
-            <select id="shopFrom" class="slot-select" style="width:auto"></select>
-            <span data-i18n="planner_to_day">to</span>
-            <select id="shopTo" class="slot-select" style="width:auto"></select>
-            <label>× <input id="shopServings" type="number" min="1" value="1" style="width:3.2rem;padding:.3rem;border-radius:4px;border:1px solid var(--color-border);background:var(--color-surface-2)"> <span data-i18n="planner_servings_label">serv</span></label>
-            <button id="shopDaysBtn" class="act-btn primary" type="button"><span data-i18n="planner_add_to_shop">Add to Shopping List</span></button>
+          <div class="gen-shop-row">
+            <select id="shopFrom" class="slot-select"></select>
+            <span class="gen-shop-dash">-</span>
+            <select id="shopTo" class="slot-select"></select>
+            <label class="gen-shop-serv">×<input id="shopServings" type="number" min="1" value="1"><span data-i18n="planner_servings_label">serv</span></label>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <button id="shopDaysBtn" class="act-btn primary small" type="button" style="font-size:12px;padding:6px 12px"><span data-i18n="planner_add_to_shop">Add to Shopping List</span></button>
             <span id="shopDaysMsg" class="tiny good"></span>
-            <button class="act-btn small" data-tab-btn="shopping" type="button" style="padding:4px 8px"><span data-i18n="planner_open_shop">Open Shopping List ›</span></button>
           </div>
         </div>
 
-        <!-- Batch Cook Sheet for a Specific Day -->
-        <div class="note small" style="display:flex;flex-direction:column;gap:.6rem;padding:12px;border-radius:var(--radius-md)">
+        <!-- Mark Cooked & Stock Depletion -->
+        <div class="note small" style="display:flex;flex-direction:column;gap:.55rem;padding:10px 12px;border-radius:var(--radius-md)">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <strong style="font-size:13px;display:flex;align-items:center;gap:6px" data-i18n="planner_batch_sheet_title">
-              🥘 Batch Cook & Stock Depletion
+            <strong style="font-size:13px;display:flex;align-items:center;gap:6px" data-i18n="planner_mark_cooked_title">
+              🍳 Mark Cooked
             </strong>
             <div style="display:flex;align-items:center;gap:6px">
               <span class="muted tiny" data-i18n="planner_for_day">Day:</span>
-              <select id="prepDaySelect" class="slot-select" style="width:auto"></select>
+              <select id="prepDaySelect" class="slot-select" style="width:auto;padding:4px 20px 4px 8px;font-size:12px"></select>
             </div>
           </div>
-          <p class="tiny muted" style="margin:0" data-i18n="planner_batch_sheet_desc">
-            Select dishes cooked on this day to automatically deplete used ingredients from your Stock Manager.
+          <p class="tiny muted" style="margin:0" data-i18n="planner_mark_cooked_desc">
+            Check cooked meals to automatically deplete used ingredients from your Stock Manager.
           </p>
           <div id="prepDayDishesList" style="display:flex;flex-direction:column;gap:6px;margin:2px 0"></div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px">
-            <button id="depleteStockBtn" class="act-btn primary small" type="button" style="background:rgba(211,47,47,0.12);color:#d32f2f;border:1px solid rgba(211,47,47,0.4);font-weight:700" title="Mark selected cooked meals and deplete stock">
-              🥘 <span data-i18n="planner_deplete_stock">Mark Cooked & Deplete Stock</span>
-            </button>
-            <button id="prepCopyBtn" class="act-btn small" type="button">
-              📋 <span data-i18n="planner_copy_sheet">Copy Sheet</span>
+            <button id="depleteStockBtn" class="act-btn primary small" type="button" style="background:rgba(211,47,47,0.12);color:#d32f2f;border:1px solid rgba(211,47,47,0.4);font-weight:700;font-size:12px;padding:6px 12px" title="Mark selected cooked meals and deplete stock">
+              <span data-i18n="planner_mark_cooked_btn">🍳 Mark Cooked</span>
             </button>
           </div>
           <div id="depleteStatusMsg" class="tiny good" style="margin-top:2px"></div>
@@ -4803,19 +4932,19 @@
             <!-- ⚖️ Weight -->
             <div class="health-inline-row">
               <span class="health-inline-icon">⚖️</span>
-              <input type="number" step="0.1" id="healthWeight" placeholder="80.0 kg" title="Greutate (kg)">
+              <input type="number" step="0.1" id="healthWeight" placeholder="Weight (kg)" data-i18n-ph="health_ph_weight" title="Weight (kg)" data-i18n-title="health_ph_weight">
             </div>
 
             <!-- 🩸 Glucose -->
             <div class="health-inline-row">
               <span class="health-inline-icon">🩸</span>
-              <input type="number" id="healthGlucose" placeholder="85 mg/dL" title="Glicemie (mg/dL)">
+              <input type="number" id="healthGlucose" placeholder="Glucose (mg/dL)" data-i18n-ph="health_ph_glucose" title="Glucose (mg/dL)" data-i18n-title="health_ph_glucose">
             </div>
 
             <!-- 🧪 Ketones -->
             <div class="health-inline-row">
               <span class="health-inline-icon">🧪</span>
-              <input type="number" step="0.1" id="healthKetones" placeholder="1.8 mmol/L" title="Cetoză (mmol/L)">
+              <input type="number" step="0.1" id="healthKetones" placeholder="Ketones (mmol/L)" data-i18n-ph="health_ph_ketones" title="Ketones (mmol/L)" data-i18n-title="health_ph_ketones">
             </div>
 
             <!-- 🏃 Exercise (Single combined select) -->
@@ -4838,7 +4967,7 @@
             <!-- ⏱️ Duration -->
             <div class="health-inline-row">
               <span class="health-inline-icon">⏱️</span>
-              <input type="number" id="healthExerciseDuration" min="1" max="480" step="5" placeholder="30 min" title="Durată efort (minute)">
+              <input type="number" id="healthExerciseDuration" min="1" max="480" step="5" placeholder="Duration (min)" data-i18n-ph="health_ph_duration" title="Duration (min)" data-i18n-title="health_ph_duration">
             </div>
           </div>
 
@@ -4953,20 +5082,22 @@
           </select>
         </div>
 
-        <!-- Target Calorie Scaler Bar -->
+        <!-- Target Calorie Scaler Slider (100 - 1000 kcal, step 50) -->
         <div class="recipe-kcal-scaler" id="recipeKcalScalerBar">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span class="tiny" style="font-weight:700;color:var(--color-text);white-space:nowrap" data-i18n="recipes_scale_label">🎯 Scale to kcal:</span>
-            <input id="recipeTargetKcalInput" class="search" type="number" min="100" max="2500" step="25" placeholder="Original" data-i18n-ph="recipes_scale_ph" style="width:86px;padding:5px 8px;font-size:12px;font-weight:700;text-align:center">
-            <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;flex:1">
-              <button type="button" class="chip-btn recipe-kcal-preset" data-kcal-target="300" style="padding:3px 7px;font-size:11px">300</button>
-              <button type="button" class="chip-btn recipe-kcal-preset" data-kcal-target="400" style="padding:3px 7px;font-size:11px">400</button>
-              <button type="button" class="chip-btn recipe-kcal-preset" data-kcal-target="500" style="padding:3px 7px;font-size:11px">500</button>
-              <button type="button" class="chip-btn recipe-kcal-preset" data-kcal-target="600" style="padding:3px 7px;font-size:11px">600</button>
-              <button type="button" id="recipeTargetKcalReset" class="act-btn small hidden" style="padding:3px 8px;font-size:11px;margin-left:auto" data-i18n="recipes_scale_reset">↺ Reset</button>
-            </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+            <span id="recipeKcalSliderLabel" style="font-size:11px;font-weight:700;color:var(--color-text)">🎯 Scale: <span id="recipeKcalSliderVal" style="color:var(--color-primary)">Original</span></span>
+            <span class="tiny muted" style="font-size:10px">100 – 1000 kcal</span>
           </div>
-          <div id="recipeKcalScalerHint" class="tiny hidden" style="margin-top:4px;color:var(--color-primary);font-weight:600"></div>
+          <div class="recipe-kcal-slider-row">
+            <input id="recipeTargetKcalSlider" class="recipe-kcal-slider inactive" type="range" min="100" max="1000" step="50" value="500" aria-label="Scale recipes to calories">
+            <button type="button" id="recipeTargetKcalReset" class="act-btn small recipe-kcal-reset-icon inactive" title="Reset to Original" data-i18n-title="recipes_scale_reset" aria-label="Reset">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+            </button>
+          </div>
+          <div id="recipeKcalScalerHint" class="recipe-kcal-hint-single hidden"></div>
         </div>
 
         <!-- Macro Ratio Filter Chips -->
@@ -5212,19 +5343,23 @@
             <label class="small" style="display:flex;align-items:center;gap:4px">
               <span data-i18n="builder_servings_label">Serv:</span> <input id="builderServings" class="search" type="number" min="1" value="1" style="width:48px;padding:6px;text-align:center">
             </label>
-            <label class="photo-upload-label" style="cursor:pointer;margin:0;padding:6px 10px;font-size:var(--text-xs)">
-              <span data-i18n="builder_upload_photo_btn">📸 Photo</span>
+            <label class="photo-upload-label" title="Upload Meal Photo" data-i18n-title="builder_upload_photo_btn" style="cursor:pointer;margin:0;padding:2px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-md);background:transparent;border:1px solid var(--color-border)">
+              <img id="builderPhotoPreview" class="recipe-photo-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='6' width='48' height='48' rx='8' fill='%2343D9FF'/%3E%3Ccircle cx='37' cy='19' r='5.5' fill='%23FFF5D6'/%3E%3Cpath d='M4 42l14-14a4 4 0 0 1 5.6 0L34 38l4-4a3.5 3.5 0 0 1 5 0l9 9v3a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z' fill='%231691E6'/%3E%3Ccircle cx='48' cy='48' r='13' fill='%2316A34A' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M48 42v12M42 48h12' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" alt="Upload meal photo" style="width:34px;height:34px;border-radius:var(--radius-sm);object-fit:cover;display:block">
               <input id="builderPhotoInput" type="file" accept="image/*" style="display:none">
             </label>
-            <img id="builderPhotoPreview" class="recipe-photo-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23eeece6'/%3E%3Ctext x='50' y='55' font-size='26' text-anchor='middle' fill='%23888'%3E📷%3C/text%3E%3C/svg%3E" alt="Recipe photo" style="width:34px;height:34px;border-radius:var(--radius-sm)">
-            <button id="builderRemovePhotoBtn" class="act-btn small" type="button" style="display:none;padding:2px 6px;font-size:10px"><span data-i18n="builder_remove_photo_btn">✕</span></button>
+            <button id="builderRemovePhotoBtn" class="act-btn small" type="button" title="Remove photo" style="display:none;padding:2px 6px;font-size:11px">✕</button>
           </div>
         </div>
 
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <button id="builderAddRow" class="act-btn primary small" type="button"><span data-i18n="builder_add_row_btn">+ Add Ingredient</span></button>
-          <button id="builderScanBarcodeBtn" class="act-btn small" type="button"><span data-i18n="builder_scan_barcode_btn">📷 Barcode</span></button>
-          <button id="builderImportPhotoBtn" class="act-btn small" type="button"><span data-i18n="builder_import_photo_btn">📸 Photo</span></button>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:nowrap">
+          <button id="builderAddRow" class="act-btn primary small" type="button" style="flex:1;justify-content:center"><span data-i18n="builder_add_row_btn">+ Add Ingredient</span></button>
+          <button id="builderScanBarcodeBtn" class="act-btn small planner-icon-btn" type="button" title="Scan Barcode" data-i18n-title="builder_scan_barcode_btn" aria-label="Scan Barcode">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <path d="M7 8v8M10 8v8M13.5 8v8M17 8v8" stroke-width="2"/>
+            </svg>
+          </button>
+          <button id="builderImportPhotoBtn" class="act-btn small planner-icon-btn" type="button" title="Import from Photo" data-i18n-title="builder_import_photo_btn" aria-label="Import from Photo" style="font-size:17px">📷</button>
           <input id="builderPhotoFileInput" type="file" accept="image/*" style="display:none">
         </div>
         <datalist id="builderIngredientsList"></datalist>
@@ -5258,41 +5393,33 @@
       <div class="panel stack">
         <p class="tiny muted" style="margin:0 0 10px 0" data-i18n="macros_desc">Per 100g database for all ingredients. Edit values or add custom items.</p>
 
-        <!-- Add Custom Ingredient Form (Positioned at Top) -->
+        <!-- Add Custom Ingredient Form (Merged Name + eatntrack.ro Lookup + Barcode) -->
         <details class="more-filters" id="customIngDetails" style="margin-bottom:8px">
           <summary class="small"><strong data-i18n="macros_add_custom_summary">➕ Add custom ingredient / Scan Barcode / Lookup eatntrack.ro</strong></summary>
           <div class="stack" style="gap:8px;margin-top:8px">
-            <!-- eatntrack.ro Search Box -->
-            <div style="background:var(--color-surface-offset, rgba(0,0,0,0.03));border:1px solid var(--color-border);border-radius:8px;padding:8px" class="stack">
-              <div style="display:flex;justify-content:space-between;align-items:center">
-                <strong class="tiny" style="color:var(--color-primary, #2e7d32)" data-i18n="macros_eatntrack_title">🔍 Search on eatntrack.ro</strong>
-                <span class="tiny muted" data-i18n="macros_eatntrack_sub">Calories & Macros Romania</span>
-              </div>
-              <div class="eatntrack-bar">
-                <input id="eatntrackQuery" class="search" placeholder="e.g. Pork tenderloin lidl" data-i18n-ph="macros_eatntrack_ph" style="flex:1;min-width:0" type="search" autocomplete="off">
-                <button id="eatntrackSearchBtn" class="act-btn small primary" type="button" style="white-space:nowrap"><span data-i18n="macros_eatntrack_btn">🔍 Search</span></button>
-                <div id="eatntrackResults" class="eatntrack-dropdown hidden"></div>
-              </div>
-              <div id="eatntrackStatus" class="tiny" style="min-height:16px;display:none"></div>
+            <!-- Merged Ingredient Name & eatntrack.ro Search Bar -->
+            <div class="eatntrack-bar">
+              <input id="ingName" class="search" placeholder="Name or search eatntrack.ro..." data-i18n-ph="macros_ing_name_merged_ph" style="flex:1;min-width:0" type="search" autocomplete="off">
+              <button id="eatntrackSearchBtn" class="act-btn small primary" type="button" title="Lookup this name on eatntrack.ro" data-i18n-title="macros_eatntrack_lookup_title" style="white-space:nowrap;padding:0 9px;font-size:12px"><span data-i18n="macros_eatntrack_lookup_btn">🔍 eatntrack</span></button>
+              <button id="openBarcodeBtn" class="act-btn small planner-icon-btn" type="button" title="Scan Barcode" data-i18n-title="macros_scan_barcode_btn" aria-label="Scan Barcode">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+                  <path d="M7 8v8M10 8v8M13.5 8v8M17 8v8" stroke-width="2"/>
+                </svg>
+              </button>
+              <div id="eatntrackResults" class="eatntrack-dropdown hidden"></div>
             </div>
+            <div id="eatntrackStatus" class="tiny" style="min-height:16px;display:none"></div>
 
-            <div style="display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:2px">
-              <span class="tiny muted font-bold" data-i18n="macros_or_manual">OR ENTER MANUALLY / SCAN</span>
-              <button id="openBarcodeBtn" class="act-btn small" type="button"><span data-i18n="macros_scan_barcode_btn">📷 Scan Barcode</span></button>
-            </div>
-            <div style="display:flex;gap:6px">
-              <input id="ingName" class="search" placeholder="Name (e.g. my protein bread)" data-i18n-ph="macros_ing_name_ph" style="flex:1">
-              <button id="ingLookupNameBtn" class="act-btn small" type="button" title="Lookup this name on eatntrack.ro" data-i18n-title="macros_eatntrack_lookup_title"><span data-i18n="macros_eatntrack_lookup_btn">🔍 eatntrack</span></button>
-            </div>
             <div style="display:flex;gap:6px">
               <input id="ingAltName" class="search" placeholder="🌐 Translation RO/EN (optional — auto-translated)" data-i18n-ph="macros_ing_alt_ph" style="flex:1;font-size:var(--text-xs)" autocomplete="off">
               <button id="ingAutoTransBtn" class="act-btn small" type="button" title="Auto-translate" style="white-space:nowrap">🌐 Auto</button>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">
-              <input id="ingKcal" class="search" type="number" placeholder="kcal">
-              <input id="ingProt" class="search" type="number" placeholder="P (g)">
-              <input id="ingFat" class="search" type="number" placeholder="F (g)">
-              <input id="ingCarbs" class="search" type="number" placeholder="NC (g)">
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">
+              <div class="macro-icon-input" title="Calories (kcal)"><span>🔥</span><input id="ingKcal" class="search" type="number" step="0.1" placeholder="kcal"></div>
+              <div class="macro-icon-input" title="Protein (g)"><span>🥩</span><input id="ingProt" class="search" type="number" step="0.1" placeholder="P (g)"></div>
+              <div class="macro-icon-input" title="Fat (g)"><span>🥑</span><input id="ingFat" class="search" type="number" step="0.1" placeholder="F (g)"></div>
+              <div class="macro-icon-input" title="Net Carbs (g)"><span>🥗</span><input id="ingCarbs" class="search" type="number" step="0.1" placeholder="NC (g)"></div>
             </div>
             <div>
               <label class="tiny muted" style="display:block;margin-bottom:2px"><span data-i18n="macros_stock_cat_label">📦 Stock Category</span></label>
@@ -5302,21 +5429,12 @@
                 <option value="freezer" data-i18n="macro_edit_opt_freezer">🧊 Freezer</option>
               </select>
             </div>
-            <button id="ingAddBtn" class="act-btn" type="button"><span data-i18n="macros_save_ing_btn">Save ingredient</span></button>
+            <button id="ingAddBtn" class="act-btn primary" type="button"><span data-i18n="macros_save_ing_btn">Save ingredient</span></button>
             <span id="ingMsg" class="tiny"></span>
           </div>
         </details>
 
         <input id="macroSearch" class="search" type="search" placeholder="Search ingredient (e.g. chicken, egg, cheddar)..." data-i18n-ph="macros_search_ph">
-
-        <!-- Sort Chips -->
-        <div class="macro-sort-chips">
-          <button class="chip-btn active" data-msort="name"><span data-i18n="macros_sort_name">Name A-Z</span></button>
-          <button class="chip-btn" data-msort="p"><span data-i18n="macros_sort_p">🥩 Protein</span></button>
-          <button class="chip-btn" data-msort="k"><span data-i18n="macros_sort_k">🔥 Calories</span></button>
-          <button class="chip-btn" data-msort="f"><span data-i18n="macros_sort_f">🧈 Fat</span></button>
-          <button class="chip-btn" data-msort="c"><span data-i18n="macros_sort_c">🥗 Net Carbs</span></button>
-        </div>
 
         <!-- Stock Filter Chips, Cloud Master Sync & Reset Defaults -->
         <div style="display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap">
@@ -6788,7 +6906,7 @@
         </div>
 
         <!-- Live Camera Viewport -->
-        <div id="photoCameraViewport" class="barcode-camera-viewport hidden" style="position:relative;height:260px;max-height:45vh">
+        <div id="photoCameraViewport" class="barcode-camera-viewport hidden" style="position:relative;height:260px;min-height:240px;max-height:48vh;flex-shrink:0">
           <video id="photoLiveVideo" class="barcode-camera-video" playsinline muted autoplay></video>
           <div style="position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2">
             <button id="photoSnapBtn" class="act-btn small primary" type="button">
@@ -7228,7 +7346,16 @@ const I18N = {
     planner_title: "Weekly Planner",
     planner_start_date: "Start Date:",
     planner_suggest_meals: "✨ Suggest Meals",
+    planner_suggest_meals_2line: "✨ Suggest\nMeals",
     planner_clear_all: "Clear all",
+    planner_mark_cooked_title: "🍳 Mark Cooked",
+    planner_mark_cooked_desc: "Check cooked meals to automatically deplete used ingredients from your Stock Manager.",
+    planner_mark_cooked_btn: "🍳 Mark Cooked",
+    health_ph_weight: "Weight (kg)",
+    health_ph_glucose: "Glucose (mg/dL)",
+    health_ph_ketones: "Ketones (mmol/L)",
+    health_ph_duration: "Duration (min)",
+    macros_ing_name_merged_ph: "Ingredient name or search eatntrack.ro...",
     planner_all_days: "All Days",
     planner_day_prefix: "Day",
     planner_slot_breakfast: "Breakfast",
@@ -7840,7 +7967,16 @@ const I18N = {
     planner_title: "Planificator Saptamanal",
     planner_start_date: "Data de start:",
     planner_suggest_meals: "✨ Sugerare Mese",
-    planner_clear_all: "Goleste tot",
+    planner_suggest_meals_2line: "✨ Sugerare\nMese",
+    planner_clear_all: "Golește tot",
+    planner_mark_cooked_title: "🍳 Marchează Gătit",
+    planner_mark_cooked_desc: "Bifează mesele gătite pentru a scădea automat ingredientele din Stock Manager.",
+    planner_mark_cooked_btn: "🍳 Marchează Gătit",
+    health_ph_weight: "Greutate (kg)",
+    health_ph_glucose: "Glicemie (mg/dL)",
+    health_ph_ketones: "Cetone (mmol/L)",
+    health_ph_duration: "Durată (min)",
+    macros_ing_name_merged_ph: "Nume ingredient sau caută pe eatntrack.ro...",
     planner_all_days: "Toate Zilele",
     planner_day_prefix: "Ziua",
     planner_slot_breakfast: "Mic dejun",
@@ -12046,20 +12182,20 @@ const DEFAULT_HEALTH_LOG = [
 let healthLog = Array.isArray(SAVED.healthLog) ? SAVED.healthLog : DEFAULT_HEALTH_LOG.slice();
 let healthChartInstance = null;
 
-let plannerStartDate = SAVED.plannerStartDate || localStorage.getItem('keto_planner_start_date') || '';
-
-function getPlannerStartDate() {
-  if (plannerStartDate) return plannerStartDate;
-  const saved = localStorage.getItem('keto_planner_start_date');
-  if (saved) {
-    plannerStartDate = saved;
-    return saved;
-  }
+function getTodayDateStr() {
   const today = new Date();
   const yyyy = today.getFullYear();
   const mm = String(today.getMonth() + 1).padStart(2, '0');
   const dd = String(today.getDate()).padStart(2, '0');
-  plannerStartDate = `${yyyy}-${mm}-${dd}`;
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+// Always default Start Date to today's current date on load
+let plannerStartDate = getTodayDateStr();
+
+function getPlannerStartDate() {
+  if (plannerStartDate) return plannerStartDate;
+  plannerStartDate = getTodayDateStr();
   return plannerStartDate;
 }
 
@@ -13263,11 +13399,13 @@ const CUP_DENSITY = {
             dayOverrides = data.dayOverrides;
           }
 
-          if (data.plannerStartDate && typeof data.plannerStartDate === 'string') {
+          if (data.plannerStartDate && typeof data.plannerStartDate === 'string' && data.plannerStartDate >= getTodayDateStr()) {
             plannerStartDate = data.plannerStartDate;
             const startInp = document.getElementById('plannerStartDate');
             if (startInp) startInp.value = plannerStartDate;
             buildPlannerDayPills();
+            if (typeof updatePlannerShoppingDayOptions === 'function') updatePlannerShoppingDayOptions();
+            if (typeof updatePrepDaySelectOptions === 'function') updatePrepDaySelectOptions();
           }
 
           try {
@@ -13958,10 +14096,9 @@ const CUP_DENSITY = {
         }
         if (durInp) durInp.value = (existing.duration != null) ? existing.duration : '';
       } else {
-        // Default Weight: saved in localStorage or settings or 80kg
+        // Default Weight: saved in localStorage only (otherwise show descriptive placeholder)
         const savedWeight = localStorage.getItem('keto_last_health_weight');
-        const defaultWeight = savedWeight ? parseFloat(savedWeight) : (settings.weightKg || 80);
-        if (weightInp) weightInp.value = defaultWeight || 80;
+        if (weightInp) weightInp.value = savedWeight || '';
 
         // Default Glucose & Ketones from localStorage
         const savedGlucose = localStorage.getItem('keto_last_health_glucose');
@@ -15565,11 +15702,37 @@ const CUP_DENSITY = {
       }));
     }
 
+    function updatePlannerShoppingDayOptions() {
+      const sf = document.getElementById('shopFrom');
+      const st = document.getElementById('shopTo');
+      if (!sf || !st) return;
+      const prevFrom = sf.value !== '' ? sf.value : '0';
+      const prevTo = st.value !== '' ? st.value : '2';
+      const isRo = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
+      const prefix = isRo ? 'Z' : 'D';
+      const optsHtml = (selVal) => DAYS.map((d, i) =>
+        `<option value="${i}" ${String(i) === String(selVal) ? 'selected' : ''}>${prefix}${i + 1} (${getFormattedDayDate(i, true)})</option>`
+      ).join('');
+      sf.innerHTML = optsHtml(prevFrom);
+      st.innerHTML = optsHtml(prevTo);
+    }
+
+    function updatePrepDaySelectOptions() {
+      const daySelect = document.getElementById('prepDaySelect');
+      if (!daySelect) return;
+      const curVal = daySelect.value || ((activeDay && activeDay !== 'All Days') ? activeDay : 'Day 1');
+      const isRo = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
+      const prefix = isRo ? 'Z' : 'D';
+      daySelect.innerHTML = DAYS.map((d, i) =>
+        `<option value="${d}" ${d === curVal ? 'selected' : ''}>${prefix}${i + 1} (${getFormattedDayDate(i, true)})</option>`
+      ).join('');
+    }
+
     function initPlannerCalendar() {
       const inp = document.getElementById('plannerStartDate');
       if (!inp) return;
       inp.value = getPlannerStartDate();
-      inp.onchange = (e) => {
+      const onDateUpdate = (e) => {
         if (e.target.value) {
           plannerStartDate = e.target.value;
           localStorage.setItem('keto_planner_start_date', plannerStartDate);
@@ -15577,8 +15740,12 @@ const CUP_DENSITY = {
           buildPlannerDayPills();
           buildCustom();
           renderWeeklyMacroChart();
+          updatePlannerShoppingDayOptions();
+          updatePrepDaySelectOptions();
         }
       };
+      inp.onchange = onDateUpdate;
+      inp.oninput = onDateUpdate;
     }
 
     function buildCustom() {
@@ -16105,14 +16272,12 @@ const CUP_DENSITY = {
     function initBatchCookSheet() {
       const daySelect = document.getElementById('prepDaySelect');
       if (!daySelect) return;
-      const isRo = (typeof settings !== 'undefined' && settings?.lang === 'ro');
-      daySelect.innerHTML = DAYS.map(d => `<option value="${d}">${isRo ? d.replace('Day', 'Ziua') : d}</option>`).join('');
+      updatePrepDaySelectOptions();
       daySelect.value = (activeDay && activeDay !== 'All Days') ? activeDay : 'Day 1';
       daySelect.addEventListener('change', e => {
         renderBatchCookDaySheet(e.target.value);
       });
       document.getElementById('depleteStockBtn')?.addEventListener('click', depleteStockFromPlan);
-      document.getElementById('prepCopyBtn')?.addEventListener('click', copyPrepSheet);
       renderBatchCookDaySheet(daySelect.value);
     }
 
@@ -16666,8 +16831,7 @@ const CUP_DENSITY = {
         rows = rows.filter(r => isItemInStock(r.name) === false);
       }
 
-      if (macroSortCol === 'name') rows.sort((a, b) => a.name.localeCompare(b.name));
-      else rows.sort((a, b) => b[macroSortCol] - a[macroSortCol]);
+      rows.sort((a, b) => tIng(a.name).localeCompare(tIng(b.name)));
 
       const isRo = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
       if (!rows.length) {
@@ -16725,10 +16889,10 @@ const CUP_DENSITY = {
             </div>
           </div>
           <div class="macro-chips-row">
-            <div class="macro-stat-pill"><span>${calLabel}</span><strong>${numFmt(r.k)}</strong></div>
-            <div class="macro-stat-pill"><span>${protLabel}</span><strong>${numFmt(r.p)}g</strong></div>
-            <div class="macro-stat-pill"><span>${fatLabel}</span><strong>${numFmt(r.f)}g</strong></div>
-            <div class="macro-stat-pill"><span>${carbLabel}</span><strong>${numFmt(r.c)}g</strong></div>
+            <div class="macro-stat-pill"><span>🔥 ${calLabel}</span><strong>${numFmt(r.k)}</strong></div>
+            <div class="macro-stat-pill"><span>🥩 ${protLabel}</span><strong>${numFmt(r.p)}g</strong></div>
+            <div class="macro-stat-pill"><span>🥑 ${fatLabel}</span><strong>${numFmt(r.f)}g</strong></div>
+            <div class="macro-stat-pill"><span>🥗 ${carbLabel}</span><strong>${numFmt(r.c)}g</strong></div>
           </div>
         </div>`;
       }).join('') + bottomLookupHtml;
@@ -17382,7 +17546,7 @@ const CUP_DENSITY = {
     function openEatntrackWithQuery(query) {
       const details = document.getElementById('customIngDetails');
       if (details) details.open = true;
-      const qInp = document.getElementById('eatntrackQuery');
+      const qInp = document.getElementById('ingName');
       if (qInp) {
         qInp.value = query;
         qInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -18381,35 +18545,43 @@ const CUP_DENSITY = {
       });
     }
 
-    function applyRecipeKcalScaler(val) {
-      const num = parseFloat(val);
-      const inp = document.getElementById('recipeTargetKcalInput');
+    function updateRecipeKcalSliderUI() {
+      const slider = document.getElementById('recipeTargetKcalSlider');
+      const lbl = document.getElementById('recipeKcalSliderLabel');
       const resetBtn = document.getElementById('recipeTargetKcalReset');
       const hint = document.getElementById('recipeKcalScalerHint');
       const isRo = ((settings && settings.lang) === 'ro');
+      const prefix = isRo ? '🎯 Scalare:' : '🎯 Scale:';
 
-      if (!isNaN(num) && num >= 50 && num <= 5000) {
-        recipeLibraryTargetKcal = Math.round(num);
-        if (inp && String(inp.value) !== String(recipeLibraryTargetKcal)) inp.value = recipeLibraryTargetKcal;
-        if (resetBtn) resetBtn.classList.remove('hidden');
+      if (recipeLibraryTargetKcal) {
+        if (slider) {
+          slider.value = String(recipeLibraryTargetKcal);
+          slider.classList.remove('inactive');
+        }
+        if (lbl) lbl.innerHTML = `${prefix} <span id="recipeKcalSliderVal" style="color:var(--color-primary)">${recipeLibraryTargetKcal} kcal</span>`;
+        if (resetBtn) resetBtn.classList.remove('inactive');
         if (hint) {
           hint.classList.remove('hidden');
           hint.textContent = isRo
-            ? `⚖️ Toate rețetele și ingredientele sunt ajustate automat la ${recipeLibraryTargetKcal} kcal.`
-            : `⚖️ All recipes & ingredient amounts are dynamically scaled to ${recipeLibraryTargetKcal} kcal.`;
+            ? `⚖️ Rețete scalate dinamic la ${recipeLibraryTargetKcal} kcal`
+            : `⚖️ Recipes dynamically scaled to ${recipeLibraryTargetKcal} kcal`;
         }
       } else {
-        recipeLibraryTargetKcal = null;
-        if (inp && (val === '' || val === null)) inp.value = '';
-        if (resetBtn) resetBtn.classList.add('hidden');
+        if (slider) slider.classList.add('inactive');
+        if (lbl) lbl.innerHTML = `${prefix} <span id="recipeKcalSliderVal" style="color:var(--color-text-muted)">Original</span>`;
+        if (resetBtn) resetBtn.classList.add('inactive');
         if (hint) hint.classList.add('hidden');
       }
+    }
 
-      document.querySelectorAll('.recipe-kcal-preset').forEach(btn => {
-        const tVal = parseInt(btn.dataset.kcalTarget, 10);
-        btn.classList.toggle('active', recipeLibraryTargetKcal === tVal);
-      });
-
+    function applyRecipeKcalScaler(val) {
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= 100 && num <= 1000) {
+        recipeLibraryTargetKcal = Math.round(num / 50) * 50;
+      } else {
+        recipeLibraryTargetKcal = null;
+      }
+      updateRecipeKcalSliderUI();
       buildRecipeList();
     }
 
@@ -20537,26 +20709,35 @@ const CUP_DENSITY = {
       dl.innerHTML = sorted.map(k => `<option value="${escapeHtml(k)}"></option>`).join('');
     }
 
+    const BUILDER_PHOTO_PLACEHOLDER_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='6' width='48' height='48' rx='8' fill='%2343D9FF'/%3E%3Ccircle cx='37' cy='19' r='5.5' fill='%23FFF5D6'/%3E%3Cpath d='M4 42l14-14a4 4 0 0 1 5.6 0L34 38l4-4a3.5 3.5 0 0 1 5 0l9 9v3a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8z' fill='%231691E6'/%3E%3Ccircle cx='48' cy='48' r='13' fill='%2316A34A' stroke='%23ffffff' stroke-width='2'/%3E%3Cpath d='M48 42v12M42 48h12' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E";
+
     function getBuilderIngredientSuggestions(query) {
       const q = String(query || '').trim().toLowerCase();
+      const strippedQ = (typeof stripRo === 'function') ? stripRo(q) : q;
       const all = new Set();
       Object.keys(N).forEach(k => { if (!k.startsWith('_')) all.add(k); });
       Object.keys(COUNT).forEach(k => { if (!k.startsWith('_')) all.add(k); });
       const list = Array.from(all);
-      if (!q) return list.slice(0, 20);
+      const dispName = (k) => (typeof tIng === 'function') ? tIng(k) : k;
+      if (!q) {
+        list.sort((a, b) => dispName(a).localeCompare(dispName(b)));
+        return list.slice(0, 25);
+      }
       const starts = [];
       const contains = [];
       for (const item of list) {
         const lower = item.toLowerCase();
-        if (lower.startsWith(q)) {
+        const trans = dispName(item).toLowerCase();
+        const transStrip = (typeof stripRo === 'function') ? stripRo(trans) : trans;
+        if (lower.startsWith(q) || trans.startsWith(q) || transStrip.startsWith(strippedQ)) {
           starts.push(item);
-        } else if (lower.includes(q)) {
+        } else if (lower.includes(q) || trans.includes(q) || transStrip.includes(strippedQ)) {
           contains.push(item);
         }
       }
-      starts.sort((a, b) => a.localeCompare(b));
-      contains.sort((a, b) => a.localeCompare(b));
-      return starts.concat(contains).slice(0, 15);
+      starts.sort((a, b) => dispName(a).localeCompare(dispName(b)));
+      contains.sort((a, b) => dispName(a).localeCompare(dispName(b)));
+      return starts.concat(contains).slice(0, 20);
     }
 
     function getIngMacroPreview(name) {
@@ -20589,19 +20770,19 @@ const CUP_DENSITY = {
       const isRo = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
       const div = document.createElement('div');
       div.className = 'bld-row';
-      div.style.cssText = 'display:flex;gap:4px;margin-bottom:6px;align-items:center';
+      div.style.cssText = 'position:relative;display:flex;gap:5px;margin-bottom:6px;align-items:center';
       div.innerHTML = `
         <div class="bld-name-wrap">
-          <input class="search bld-name" list="builderIngredientsList" placeholder="${isRo ? 'Ingredient (ex: varză, pui)' : 'Ingredient (e.g. cabbage, chicken)'}" autocomplete="off" value="${escapeHtml(initName)}" style="width:100%">
-          <div class="bld-suggestions hidden"></div>
+          <input class="search bld-name" placeholder="${isRo ? 'Ingredient (ex: varză, pui)' : 'Ingredient (e.g. cabbage, chicken)'}" autocomplete="off" value="${escapeHtml(initName)}" style="width:100%">
         </div>
-        <input class="search bld-qty" type="number" placeholder="${isRo ? 'Cant' : 'Qty'}" value="${initQty !== '' ? initQty : ''}" style="width:75px">
-        <select class="slot-select bld-unit" style="width:85px">
+        <input class="search bld-qty" type="number" placeholder="${isRo ? 'Cant' : 'Qty'}" value="${initQty !== '' ? initQty : ''}" style="width:60px;padding-left:6px;padding-right:6px;text-align:center">
+        <select class="slot-select bld-unit" style="width:68px;padding-left:6px;padding-right:18px">
           <option value="g"${initUnit === 'g' ? ' selected' : ''}>g</option>
           <option value="ml"${initUnit === 'ml' ? ' selected' : ''}>ml</option>
           <option value="count"${initUnit === 'count' ? ' selected' : ''}>${isRo ? 'buc' : 'count'}</option>
         </select>
-        <button class="x-btn bld-del" type="button" title="${isRo ? 'Elimină ingredientul' : 'Remove ingredient'}">×</button>`;
+        <button class="x-btn bld-del" type="button" title="${isRo ? 'Elimină ingredientul' : 'Remove ingredient'}">×</button>
+        <div class="bld-suggestions hidden"></div>`;
       wrap.appendChild(div);
       attachBuilderRowEvents(div);
     }
@@ -20612,43 +20793,104 @@ const CUP_DENSITY = {
       const unitSelect = div.querySelector('.bld-unit');
       const delBtn = div.querySelector('.bld-del');
       const sugBox = div.querySelector('.bld-suggestions');
+      let sugInteracting = false;
 
-      function hideSuggestions() {
+      if (sugBox) {
+        sugBox.addEventListener('pointerenter', () => { sugInteracting = true; });
+        sugBox.addEventListener('pointerleave', () => { sugInteracting = false; });
+        sugBox.addEventListener('touchstart', () => { sugInteracting = true; }, { passive: true });
+        sugBox.addEventListener('touchmove', () => { sugInteracting = true; }, { passive: true });
+        sugBox.addEventListener('touchend', () => {
+          setTimeout(() => { sugInteracting = false; }, 600);
+        }, { passive: true });
+        sugBox.addEventListener('scroll', () => {
+          sugInteracting = true;
+          setTimeout(() => { sugInteracting = false; }, 600);
+        }, { passive: true });
+      }
+
+      function hideSuggestions(force = false) {
+        if (!force && sugInteracting) return;
         if (sugBox) sugBox.classList.add('hidden');
       }
 
       function showSuggestions(q) {
         if (!sugBox) return;
+        // Close any other open builder suggestion dropdowns
+        document.querySelectorAll('.bld-suggestions').forEach(b => {
+          if (b !== sugBox) b.classList.add('hidden');
+        });
         const matches = getBuilderIngredientSuggestions(q);
         if (!matches.length) {
           sugBox.innerHTML = '';
           sugBox.classList.add('hidden');
           return;
         }
+        const isRo = (typeof settings !== 'undefined' && settings && settings.lang === 'ro');
         sugBox.innerHTML = matches.map(m => {
+          const disp = capitalize((isRo && typeof tIng === 'function') ? tIng(m) : m);
+          const cat = defaultStockCategoryOf(m);
+          const catIcon = cat === 'fridge' ? (isRo ? '❄️ Frigider' : '❄️ Fridge') : cat === 'freezer' ? (isRo ? '🧊 Congelator' : '🧊 Freezer') : (isRo ? '🥫 Cămară' : '🥫 Pantry');
           const preview = getIngMacroPreview(m);
-          return `<div class="bld-sug-item" data-val="${escapeHtml(m)}">
-            <span class="bld-sug-name"><strong>${escapeHtml(m)}</strong></span>
-            ${preview ? `<span class="bld-sug-macro">${escapeHtml(preview)}</span>` : ''}
+          return `<div class="bld-sug-item" data-val="${escapeHtml(disp)}" data-raw="${escapeHtml(m)}">
+            <div style="min-width:0;flex:1">
+              <span class="bld-sug-name"><strong>${escapeHtml(disp)}</strong></span>
+              ${preview ? `<div class="bld-sug-macro">${escapeHtml(preview)}</div>` : ''}
+            </div>
+            <span class="stock-sug-meta">${catIcon}</span>
           </div>`;
         }).join('');
         sugBox.classList.remove('hidden');
 
         sugBox.querySelectorAll('.bld-sug-item').forEach(item => {
+          let touchStartX = 0;
+          let touchStartY = 0;
+          let touchMoved = false;
+
+          item.addEventListener('touchstart', e => {
+            sugInteracting = true;
+            if (e.touches && e.touches[0]) {
+              touchStartX = e.touches[0].clientX;
+              touchStartY = e.touches[0].clientY;
+              touchMoved = false;
+            }
+          }, { passive: true });
+
+          item.addEventListener('touchmove', e => {
+            sugInteracting = true;
+            if (e.touches && e.touches[0]) {
+              const dx = Math.abs(e.touches[0].clientX - touchStartX);
+              const dy = Math.abs(e.touches[0].clientY - touchStartY);
+              if (dx > 8 || dy > 8) touchMoved = true;
+            }
+          }, { passive: true });
+
+          item.addEventListener('touchend', e => {
+            if (!touchMoved) {
+              e.preventDefault();
+              selectItem(item.dataset.val, item.dataset.raw);
+            } else {
+              setTimeout(() => { sugInteracting = false; }, 600);
+            }
+          });
+
           item.addEventListener('mousedown', e => {
             e.preventDefault();
-            selectItem(item.dataset.val);
+            sugInteracting = true;
           });
-          item.addEventListener('touchstart', e => {
-            selectItem(item.dataset.val);
-          }, { passive: true });
+
+          item.addEventListener('click', e => {
+            e.preventDefault();
+            selectItem(item.dataset.val, item.dataset.raw);
+          });
         });
       }
 
-      function selectItem(val) {
-        nameInput.value = val;
-        hideSuggestions();
-        const lower = val.toLowerCase().trim();
+      function selectItem(dispVal, rawVal) {
+        nameInput.value = dispVal;
+        sugInteracting = false;
+        hideSuggestions(true);
+        const lower = String(rawVal || dispVal).toLowerCase().trim();
         if (COUNT[lower] || COUNT[lower.replace(/s$/, '')]) {
           unitSelect.value = 'count';
           if (!qtyInput.value) qtyInput.value = '1';
@@ -20664,34 +20906,32 @@ const CUP_DENSITY = {
       }
 
       nameInput.addEventListener('input', () => {
-        const val = nameInput.value.trim();
-        if (val.length >= 1) {
-          showSuggestions(val);
-        } else {
-          hideSuggestions();
-        }
+        showSuggestions(nameInput.value.trim());
         refreshBuilder();
       });
 
       nameInput.addEventListener('focus', () => {
-        const val = nameInput.value.trim();
-        if (val.length >= 1) {
-          showSuggestions(val);
+        showSuggestions(nameInput.value.trim());
+      });
+
+      nameInput.addEventListener('click', () => {
+        if (sugBox && sugBox.classList.contains('hidden')) {
+          showSuggestions(nameInput.value.trim());
         }
       });
 
       nameInput.addEventListener('blur', () => {
-        setTimeout(hideSuggestions, 200);
+        setTimeout(() => hideSuggestions(false), 300);
       });
 
       nameInput.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
-          hideSuggestions();
+          hideSuggestions(true);
         } else if (e.key === 'Enter') {
           const first = sugBox ? sugBox.querySelector('.bld-sug-item') : null;
           if (first && !sugBox.classList.contains('hidden')) {
             e.preventDefault();
-            selectItem(first.dataset.val);
+            selectItem(first.dataset.val, first.dataset.raw);
           }
         }
       });
@@ -20820,7 +21060,7 @@ const CUP_DENSITY = {
       } else {
         builderCurrentPhoto = '';
         const prev = document.getElementById('builderPhotoPreview');
-        if (prev) prev.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23eeece6'/%3E%3Ctext x='50' y='55' font-size='26' text-anchor='middle' fill='%23888'%3E📷%3C/text%3E%3C/svg%3E";
+        if (prev) prev.src = BUILDER_PHOTO_PLACEHOLDER_SVG;
         const removeBtn = document.getElementById('builderRemovePhotoBtn');
         if (removeBtn) removeBtn.style.display = 'none';
       }
@@ -20884,7 +21124,7 @@ const CUP_DENSITY = {
       renderBuilderSaved();
       builderCurrentPhoto = '';
       const photoPrev = document.getElementById('builderPhotoPreview');
-      if (photoPrev) photoPrev.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23eeece6'/%3E%3Ctext x='50' y='55' font-size='26' text-anchor='middle' fill='%23888'%3E📷%3C/text%3E%3C/svg%3E";
+      if (photoPrev) photoPrev.src = BUILDER_PHOTO_PLACEHOLDER_SVG;
       const removePhotoBtn = document.getElementById('builderRemovePhotoBtn');
       if (removePhotoBtn) removePhotoBtn.style.display = 'none';
       const photoIn = document.getElementById('builderPhotoInput');
@@ -20978,22 +21218,37 @@ const CUP_DENSITY = {
       }
 
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: 'environment' },
-            width: { ideal: 1920 },
-            height: { ideal: 1080 }
-          },
-          audio: false
-        });
+        stopLivePhotoCamera();
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: 'environment' },
+              width: { ideal: 1920 },
+              height: { ideal: 1080 }
+            },
+            audio: false
+          });
+        } catch (constraintErr) {
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        }
 
         photoLiveStream = stream;
+        // Reveal viewport BEFORE playing video so Android WebView renders frames cleanly
+        if (viewport) {
+          viewport.classList.remove('hidden');
+          viewport.style.display = 'flex';
+        }
         if (video) {
           video.srcObject = stream;
           video.setAttribute('playsinline', 'true');
-          await video.play();
+          video.muted = true;
+          video.onloadedmetadata = () => { video.play().catch(() => {}); };
+          try { await video.play(); } catch (playErr) { console.warn('Video play retry:', playErr); }
         }
-        if (viewport) viewport.classList.remove('hidden');
+        if (viewport) {
+          setTimeout(() => viewport.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+        }
 
         if (statusEl) {
           statusEl.textContent = isRo ? '📹 Cameră activă! Încadrează rețeta și apasă "Captează Poza".' : '📹 Camera active! Frame recipe and tap "Snap Photo".';
@@ -21016,7 +21271,10 @@ const CUP_DENSITY = {
       const video = document.getElementById('photoLiveVideo');
       if (video) video.srcObject = null;
       const viewport = document.getElementById('photoCameraViewport');
-      if (viewport) viewport.classList.add('hidden');
+      if (viewport) {
+        viewport.classList.add('hidden');
+        viewport.style.display = '';
+      }
     }
 
     function snapLivePhoto() {
@@ -21625,7 +21883,10 @@ const CUP_DENSITY = {
         const txt = t(key);
         if (txt && txt !== key) {
           if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.value = txt;
-          else el.textContent = txt;
+          else {
+            el.textContent = txt;
+            if (txt.includes('\n')) el.style.whiteSpace = 'pre-line';
+          }
         }
       });
 
@@ -21695,6 +21956,9 @@ const CUP_DENSITY = {
 
       // Re-render components
       if (typeof buildPlannerDayPills === 'function') buildPlannerDayPills();
+      if (typeof updatePlannerShoppingDayOptions === 'function') updatePlannerShoppingDayOptions();
+      if (typeof updatePrepDaySelectOptions === 'function') updatePrepDaySelectOptions();
+      if (typeof updateRecipeKcalSliderUI === 'function') updateRecipeKcalSliderUI();
       if (typeof buildCustom === 'function') buildCustom();
       if (typeof buildRecipeList === 'function') buildRecipeList();
       if (typeof updateCuisineFilterButtonLabel === 'function') updateCuisineFilterButtonLabel();
@@ -22435,7 +22699,7 @@ const CUP_DENSITY = {
 
     /* IN-APP AUTO-UPDATER SYSTEM (GITHUB RELEASES) */
     const GITHUB_REPO = 'casperikz/KetoPlanner';
-    const FALLBACK_APP_VERSION = '1.3.7';
+    const FALLBACK_APP_VERSION = '1.3.8';
     let currentAppVersion = FALLBACK_APP_VERSION;
     let pendingUpdateApkUrl = null;
 
@@ -22623,6 +22887,28 @@ const CUP_DENSITY = {
 
     /* WHAT'S NEW / POST-UPDATE CHANGELOG ENGINE */
     const APP_CHANGELOG = [
+      {
+        version: '1.3.8',
+        date: '06 Dec 2026',
+        items: {
+          ro: [
+            '📅 Planner compact: Start Date pornește mereu pe data curentă, Suggest Meals (2 rânduri) și iconița de ștergere sunt pe același rând, iar Generate Shopping List actualizează automat datele (format D1 - D3)',
+            '🍳 Panoul de gătit a fost simplificat strict pentru „Marchează Gătit” (scădere automată din stoc)',
+            '❤️ Health & Evolution: câmpurile afișează clar eticheta valorii (Greutate, Glicemie, Cetone, Durată)',
+            '🎯 Recipe Library: scalarea caloriilor folosește acum un slider compact (100–1000 kcal, pas 50) cu iconiță de reset',
+            '🥑 Nutrients DB: căutarea eatntrack.ro a fost unită cu bara numelui, au fost adăugate iconițe pentru macro-uri și sortarea este implicit A–Z',
+            '⚡ Recipe Builder: iconițe dedicate pentru Upload Foto, Barcode și Cameră, Live Camera reparat în modalul de import din poză, iar dropdown-ul de ingrediente folosește acum stilul complet din Stock Manager'
+          ],
+          en: [
+            '📅 Compact Planner: Start Date always defaults to today, Suggest Meals (2 lines) & Clear broom icon share one row, and Generate Shopping List updates dates dynamically (compact D1 - D3 format)',
+            '🍳 Simplified cooking panel strictly to "Mark Cooked" for one-tap stock depletion',
+            '❤️ Health & Evolution: descriptive field placeholders (Weight, Glucose, Ketones, Duration)',
+            '🎯 Recipe Library: replaced calorie scaling controls with a compact 100–1000 kcal slider (step 50) and reset icon',
+            '🥑 Nutrients DB: merged eatntrack.ro search into the ingredient name bar, added macro icons, and simplified list to always sort A–Z',
+            '⚡ Recipe Builder: clean icons for Upload Meal Photo, Scan Barcode & Import Photo, fixed Live Camera preview in photo importer, and upgraded ingredient dropdown to match Stock Manager'
+          ]
+        }
+      },
       {
         version: '1.3.7',
         date: '06 Dec 2026',
@@ -24013,7 +24299,7 @@ const CUP_DENSITY = {
 
       removeBtn.addEventListener('click', () => {
         builderCurrentPhoto = '';
-        prev.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23eeece6'/%3E%3Ctext x='50' y='55' font-size='26' text-anchor='middle' fill='%23888'%3E📷%3C/text%3E%3C/svg%3E";
+        prev.src = BUILDER_PHOTO_PLACEHOLDER_SVG;
         removeBtn.style.display = 'none';
         fileIn.value = '';
       });
@@ -24185,31 +24471,22 @@ const CUP_DENSITY = {
       document.getElementById('sfoodItemAutoTransBtn')?.addEventListener('click', (e) => runInlineAutoTranslate('sfoodItemNameInput', 'sfoodItemAltNameInput', e.currentTarget));
       document.getElementById('stockBrowseMacrosBtn')?.addEventListener('click', () => switchTab('macros'));
 
-      // eatntrack.ro search listeners
+      // Merged ingName + eatntrack.ro search listeners
       document.getElementById('eatntrackSearchBtn')?.addEventListener('click', () => {
-        searchEatntrack(document.getElementById('eatntrackQuery')?.value);
+        searchEatntrack(document.getElementById('ingName')?.value);
       });
-      document.getElementById('eatntrackQuery')?.addEventListener('keydown', e => {
+      document.getElementById('ingName')?.addEventListener('keydown', e => {
         if (e.key === 'Enter') {
           e.preventDefault();
           searchEatntrack(e.target.value);
-        }
-      });
-      document.getElementById('ingLookupNameBtn')?.addEventListener('click', () => {
-        const val = (document.getElementById('ingName')?.value || '').trim();
-        if (val) {
-          const qInp = document.getElementById('eatntrackQuery');
-          if (qInp) qInp.value = val;
-          searchEatntrack(val);
+        } else if (e.key === 'Escape') {
+          hideEatntrackDropdown();
         }
       });
       document.addEventListener('pointerdown', e => {
         if (!e.target.closest('.eatntrack-bar')) {
           hideEatntrackDropdown();
         }
-      });
-      document.getElementById('eatntrackQuery')?.addEventListener('keydown', e => {
-        if (e.key === 'Escape') hideEatntrackDropdown();
       });
 
       // Unit Converter
@@ -24313,23 +24590,16 @@ const CUP_DENSITY = {
       });
       document.getElementById('shopCatalogSearch')?.addEventListener('input', renderShopCatalogPage);
 
-      // Recipe Library Calorie Target Scaler Wiring
-      document.getElementById('recipeTargetKcalInput')?.addEventListener('input', (e) => {
-        applyRecipeKcalScaler(e.target.value);
-      });
-      document.querySelectorAll('.recipe-kcal-preset').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetKcal = parseInt(btn.dataset.kcalTarget, 10);
-          if (recipeLibraryTargetKcal === targetKcal) {
-            applyRecipeKcalScaler('');
-          } else {
-            applyRecipeKcalScaler(targetKcal);
-          }
-        });
-      });
+      // Recipe Library Calorie Target Slider Wiring (100 - 1000 kcal, step 50)
+      const kcalSlider = document.getElementById('recipeTargetKcalSlider');
+      if (kcalSlider) {
+        kcalSlider.addEventListener('input', (e) => applyRecipeKcalScaler(e.target.value));
+        kcalSlider.addEventListener('change', (e) => applyRecipeKcalScaler(e.target.value));
+      }
       document.getElementById('recipeTargetKcalReset')?.addEventListener('click', () => {
         applyRecipeKcalScaler('');
       });
+      updateRecipeKcalSliderUI();
 
       // Samsung Food Modal Buttons
       document.getElementById('sfoodCloseBtn')?.addEventListener('click', closeShoppingItemDetailModal);
@@ -24346,6 +24616,11 @@ const CUP_DENSITY = {
       });
 
       // Builder Buttons
+      document.addEventListener('pointerdown', (e) => {
+        if (!e.target.closest('.bld-row')) {
+          document.querySelectorAll('.bld-suggestions').forEach(b => b.classList.add('hidden'));
+        }
+      });
       document.getElementById('builderAddRow')?.addEventListener('click', () => addBuilderRow());
       document.getElementById('builderSave')?.addEventListener('click', saveBuilderRecipe);
       document.getElementById('importParseBtn')?.addEventListener('click', parseBulkImport);
@@ -24526,13 +24801,7 @@ const CUP_DENSITY = {
       });
 
       // Initialize all sub-views
-      (function() {
-        const sf = document.getElementById('shopFrom'), st = document.getElementById('shopTo');
-        if (sf && st) {
-          sf.innerHTML = DAYS.map((d, i) => `<option value="${i}">${d} (${getFormattedDayDate(i, true)})</option>`).join('');
-          st.innerHTML = DAYS.map((d, i) => `<option value="${i}" ${i === 2 ? 'selected' : ''}>${d} (${getFormattedDayDate(i, true)})</option>`).join('');
-        }
-      })();
+      updatePlannerShoppingDayOptions();
 
       initBatchCookSheet();
       initPlannerCalendar();
