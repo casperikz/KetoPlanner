@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.ketoplanner.mobile"
+        applicationId = "app.ketoassistant.mobile"
         minSdk = 26
         targetSdk = 36
         versionCode = 42
@@ -48,7 +48,7 @@ android {
     productFlavors {
         create("play") {
             dimension = "distribution"
-            applicationId = "app.ketoplanner.mobile"
+            applicationId = "app.ketoassistant.mobile"
             buildConfigField("boolean", "ENABLE_SELF_UPDATE", "false")
             buildConfigField("boolean", "USE_ASSET_LOADER", "true")
         }

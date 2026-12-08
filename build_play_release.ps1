@@ -75,10 +75,10 @@ if (Test-Path $mergedManifest) {
     if ($manifestXml -match "REQUEST_INSTALL_PACKAGES") {
         throw "COMPLIANCE ERROR: REQUEST_INSTALL_PACKAGES found in playRelease merged manifest!"
     }
-    if ($manifestXml -notmatch 'package="app\.ketoplanner\.mobile"') {
-        throw "COMPLIANCE ERROR: Expected package app.ketoplanner.mobile in playRelease merged manifest!"
+    if ($manifestXml -notmatch 'package="app\.ketoassistant\.mobile"') {
+        throw "COMPLIANCE ERROR: Expected package app.ketoassistant.mobile in playRelease merged manifest!"
     }
-    Write-Host "-> Manifest compliance verified: package=app.ketoplanner.mobile, zero REQUEST_INSTALL_PACKAGES." -ForegroundColor Green
+    Write-Host "-> Manifest compliance verified: package=app.ketoassistant.mobile, zero REQUEST_INSTALL_PACKAGES." -ForegroundColor Green
 }
 
 $builtAab = Join-Path $RepoDir "app\build\outputs\bundle\playRelease\app-play-release.aab"
