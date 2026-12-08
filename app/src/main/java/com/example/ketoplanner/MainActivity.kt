@@ -346,7 +346,7 @@ class MainActivity : ComponentActivity() {
 
     private fun showExitConfirmationDialog() {
         android.app.AlertDialog.Builder(this)
-            .setTitle("Exit Keto Planner")
+            .setTitle("Exit Keto Assistant")
             .setMessage("Are you sure you want to exit?")
             .setPositiveButton("Yes") { _, _ ->
                 finish()
@@ -385,7 +385,7 @@ class MainActivity : ComponentActivity() {
         fun copyToClipboard(text: String) {
             activity.runOnUiThread {
                 val clipboard = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                val clip = ClipData.newPlainText("Keto Planner", text)
+                val clip = ClipData.newPlainText("Keto Assistant", text)
                 clipboard.setPrimaryClip(clip)
                 Toast.makeText(activity, "Copied to clipboard", Toast.LENGTH_SHORT).show()
             }
@@ -407,8 +407,8 @@ class MainActivity : ComponentActivity() {
             activity.runOnUiThread {
                 try {
                     val printManager = activity.getSystemService(Context.PRINT_SERVICE) as PrintManager
-                    val printAdapter = webView.createPrintDocumentAdapter("Keto Planner")
-                    printManager.print("Keto Planner", printAdapter, PrintAttributes.Builder().build())
+                    val printAdapter = webView.createPrintDocumentAdapter("Keto Assistant")
+                    printManager.print("Keto Assistant", printAdapter, PrintAttributes.Builder().build())
                 } catch (e: Exception) {
                     Toast.makeText(activity, "Print not available", Toast.LENGTH_SHORT).show()
                 }
@@ -425,7 +425,7 @@ class MainActivity : ComponentActivity() {
                         putExtra(Intent.EXTRA_SUBJECT, filename)
                         type = "text/plain"
                     }
-                    val shareIntent = Intent.createChooser(sendIntent, "Export Keto Planner Backup")
+                    val shareIntent = Intent.createChooser(sendIntent, "Export Keto Assistant Backup")
                     activity.startActivity(shareIntent)
                 } catch (e: Exception) {
                     Toast.makeText(activity, "Export failed: ${e.message}", Toast.LENGTH_SHORT).show()

@@ -23,8 +23,8 @@ android {
         applicationId = "app.ketoassistant.mobile"
         minSdk = 26
         targetSdk = 36
-        versionCode = 42
-        versionName = "1.3.8"
+        versionCode = 43
+        versionName = "1.3.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

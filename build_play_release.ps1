@@ -92,7 +92,7 @@ if (-not (Test-Path $builtAab)) {
     }
 }
 
-$destAab = Join-Path $DesktopOutDir "KetoPlanner-PlayStore-v$currentName.aab"
+$destAab = Join-Path $DesktopOutDir "KetoAssistant-PlayStore-v$currentName.aab"
 Copy-Item -Path $builtAab -Destination $destAab -Force
 
 $sizeMb = [math]::Round((Get-Item $destAab).Length / 1MB, 2)

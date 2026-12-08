@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <title>Keto Planner</title>
+  <title>Keto Assistant</title>
   <meta name="theme-color" content="#01696f">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Keto Planner">
+  <meta name="apple-mobile-web-app-title" content="Keto Assistant">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" href="icon.png" type="image/png">
@@ -4644,7 +4644,7 @@
     <div id="headerBrand" class="header-brand-container">
       <div class="header-title-row">
         <img src="icon.png" class="brand-icon" alt="">
-        <strong>Keto Planner</strong>
+        <strong>Keto Assistant</strong>
         <div class="header-top-right-group">
           <button id="cloudDotHeaderBtn" class="cloud-status-dot-btn" data-tab-btn="sync" aria-label="Cloud sync" type="button" title="Live Cloud Share & Sync">
             <span class="cloud-dot" id="cloudDot"></span>
@@ -5686,7 +5686,7 @@
 
       <div class="settings-group" id="settingsLegalPanel">
         <h3 data-i18n="settings_legal_title">Privacy &amp; Disclaimer</h3>
-        <p class="muted tiny" style="line-height:1.45" data-i18n="settings_legal_disclaimer">Keto Planner is a personal meal planning and nutrition tracking tool for informational purposes only. It is not medical advice and does not diagnose, treat, cure, or prevent any disease. Consult a healthcare professional before making significant dietary changes.</p>
+        <p class="muted tiny" style="line-height:1.45" data-i18n="settings_legal_disclaimer">Keto Assistant is a personal meal planning and nutrition tracking tool for informational purposes only. It is not medical advice and does not diagnose, treat, cure, or prevent any disease. Consult a healthcare professional before making significant dietary changes.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
           <a id="privacyPolicyLink" class="act-btn small" href="https://casperikz.github.io/KetoPlanner/privacy-policy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><span data-i18n="settings_privacy_policy_btn">🔒 Privacy Policy</span></a>
         </div>
@@ -6517,7 +6517,7 @@
     <div class="confirm-modal-box stack" style="text-align:center">
       <div style="font-size:36px;line-height:1;margin-bottom:2px">🚀</div>
       <h3 id="tutorialPromptTitle" data-i18n="tut_prompt_title">Start Interactive Tutorial?</h3>
-      <p id="tutorialPromptDesc" class="muted small" style="margin-bottom:8px" data-i18n="tut_prompt_desc">Welcome to Keto Planner! Would you like a quick step-by-step tour of the features, screens, and workflows?</p>
+      <p id="tutorialPromptDesc" class="muted small" style="margin-bottom:8px" data-i18n="tut_prompt_desc">Welcome to Keto Assistant! Would you like a quick step-by-step tour of the features, screens, and workflows?</p>
       <div class="confirm-modal-actions" style="justify-content:center;gap:10px">
         <button id="tutorialPromptNoBtn" class="act-btn" type="button" data-i18n="tut_prompt_no" onclick="closeTutorialPrompt()">Skip for now</button>
         <button id="tutorialPromptYesBtn" class="act-btn primary" type="button" data-i18n="tut_prompt_yes">Yes, Start Tour ✨</button>
@@ -6585,7 +6585,7 @@
         <div style="display:flex;align-items:center;gap:8px">
           <span style="font-size:24px">✨</span>
           <div>
-            <h3 id="changelogModalTitle" style="margin:0;font-size:16px" data-i18n="changelog_modal_title">What's New in Keto Planner</h3>
+            <h3 id="changelogModalTitle" style="margin:0;font-size:16px" data-i18n="changelog_modal_title">What's New in Keto Assistant</h3>
             <span id="changelogModalSub" class="tiny muted">Release notes</span>
           </div>
         </div>
@@ -7204,13 +7204,13 @@ const RECIPES_BASE = [{ "id": "b1", "name": "Egg omelet with cottage cheese, mus
   ];
 
 /* ============================================================
-   KETO PLANNER - MULTI-LANGUAGE I18N SYSTEM (EN / RO)
+   KETO ASSISTANT - MULTI-LANGUAGE I18N SYSTEM (EN / RO)
    ============================================================ */
 
 const I18N = {
   en: {
     // Brand & Header
-    brand: "Keto Planner",
+    brand: "Keto Assistant",
     back_btn: "‹ Back",
     fasting_pill_title: "View Fasting Tracker",
     cloud_pill_title: "Live Cloud Share & Sync",
@@ -7231,7 +7231,7 @@ const I18N = {
     nav_settings: "Settings",
 
     // Page Titles
-    title_home: "Keto Planner",
+    title_home: "Keto Assistant",
     title_goals: "Personal Goals & Targets",
     goals_page_title: "Personal Goals & Targets",
     goals_page_subtitle: "Set your body measurements, keto macros, and daily nutrition targets.",
@@ -7795,7 +7795,7 @@ const I18N = {
     sync_db_step_master3_mid: "map, you can edit calories, protein, fat, or net carbs for any ingredient directly, or add new ones:",
     sync_db_step_master4: "All connected phones and PCs automatically receive the changes in real-time!",
     tut_prompt_title: "Start Interactive Tutorial?",
-    tut_prompt_desc: "Welcome to Keto Planner! Would you like a quick step-by-step tour of the features, screens, and workflows?",
+    tut_prompt_desc: "Welcome to Keto Assistant! Would you like a quick step-by-step tour of the features, screens, and workflows?",
     tut_prompt_yes: "Yes, Start Tour ✨",
     tut_prompt_no: "Skip for now",
     settings_tutorial_title: "App Guide & Tutorial",
@@ -7807,16 +7807,16 @@ const I18N = {
     settings_update_btn: "🔍 Check for Updates",
     settings_update_play_hint: "Updates are managed automatically via Google Play.",
     settings_legal_title: "Privacy & Disclaimer",
-    settings_legal_disclaimer: "Keto Planner is a personal meal planning and nutrition tracking tool for informational purposes only. It is not medical advice and does not diagnose, treat, cure, or prevent any disease. Consult a healthcare professional before making significant dietary changes.",
+    settings_legal_disclaimer: "Keto Assistant is a personal meal planning and nutrition tracking tool for informational purposes only. It is not medical advice and does not diagnose, treat, cure, or prevent any disease. Consult a healthcare professional before making significant dietary changes.",
     settings_privacy_policy_btn: "🔒 Privacy Policy",
     update_modal_title: "Update Available!",
     update_downloading: "Downloading update...",
     update_btn_later: "Later",
     update_btn_install: "📥 Download & Install",
-    update_toast_latest: "✅ Keto Planner is up to date!",
+    update_toast_latest: "✅ Keto Assistant is up to date!",
     update_toast_checking: "🔍 Checking for updates...",
     settings_view_changelog: "📜 What's New",
-    changelog_modal_title: "What's New in Keto Planner",
+    changelog_modal_title: "What's New in Keto Assistant",
     changelog_btn_got_it: "🎉 Got it, Awesome!",
     planner_for_day: "For Day:",
     planner_batch_sheet_desc: "Select days to copy this meal to:",
@@ -7831,7 +7831,7 @@ const I18N = {
 
   ro: {
     // Brand & Header
-    brand: "Keto Planner",
+    brand: "Keto Assistant",
     back_btn: "‹ inapoi",
     fasting_pill_title: "Vezi Cronometru Post",
     cloud_pill_title: "Sincronizare Live Cloud",
@@ -7852,7 +7852,7 @@ const I18N = {
     nav_settings: "Setari",
 
     // Page Titles
-    title_home: "Keto Planner",
+    title_home: "Keto Assistant",
     title_goals: "Obiective & Ținte Personale",
     goals_page_title: "Obiective & Ținte Personale",
     goals_page_subtitle: "Setează greutatea, macronutrienții keto și țintele nutriționale zilnice.",
@@ -8416,7 +8416,7 @@ const I18N = {
     sync_db_step_master3_mid: "poți edita caloriile, proteinele, grăsimile sau carbohidrații neți pentru orice ingredient, sau poți adăuga altele:",
     sync_db_step_master4: "Toate telefoanele și PC-urile conectate primesc automat modificările în timp real!",
     tut_prompt_title: "Dorești să începi turul aplicației?",
-    tut_prompt_desc: "Bine ai venit la Keto Planner! Dorești un scurt tur pas cu pas pentru a descoperi fiecare pagină, butoanele principale și modul de utilizare?",
+    tut_prompt_desc: "Bine ai venit la Keto Assistant! Dorești un scurt tur pas cu pas pentru a descoperi fiecare pagină, butoanele principale și modul de utilizare?",
     tut_prompt_yes: "Da, începe turul ✨",
     tut_prompt_no: "Omite pentru acum",
     settings_tutorial_title: "Ghid & Tur Interactiv",
@@ -8428,16 +8428,16 @@ const I18N = {
     settings_update_btn: "🔍 Verifică actualizări",
     settings_update_play_hint: "Actualizările sunt gestionate automat prin Google Play.",
     settings_legal_title: "Confidențialitate & Termeni",
-    settings_legal_disclaimer: "Keto Planner este un instrument personal de planificare a meselor și monitorizare nutrițională, exclusiv în scop informativ. Nu reprezintă sfat medical și nu diagnostichează, tratează sau previne afecțiuni. Consultați un medic înainte de modificări alimentare majore.",
+    settings_legal_disclaimer: "Keto Assistant este un instrument personal de planificare a meselor și monitorizare nutrițională, exclusiv în scop informativ. Nu reprezintă sfat medical și nu diagnostichează, tratează sau previne afecțiuni. Consultați un medic înainte de modificări alimentare majore.",
     settings_privacy_policy_btn: "🔒 Politica de Confidențialitate",
     update_modal_title: "Actualizare disponibilă!",
     update_downloading: "Se descarcă actualizarea...",
     update_btn_later: "Mai târziu",
     update_btn_install: "📥 Descarcă și Instalează",
-    update_toast_latest: "✅ Aplicația Keto Planner este la zi!",
+    update_toast_latest: "✅ Aplicația Keto Assistant este la zi!",
     update_toast_checking: "🔍 Se caută actualizări...",
     settings_view_changelog: "📜 Ce este nou",
-    changelog_modal_title: "Ce este nou în Keto Planner",
+    changelog_modal_title: "Ce este nou în Keto Assistant",
     changelog_btn_got_it: "🎉 Super, am înțeles!",
     planner_for_day: "Pentru ziua:",
     planner_batch_sheet_desc: "Alege zilele în care vrei să copiezi această masă:",
@@ -15155,7 +15155,7 @@ const CUP_DENSITY = {
 
     /* NAVIGATION LOGIC */
     const TAB_TITLES = {
-      'home': 'Keto Planner',
+      'home': 'Keto Assistant',
       'goals': 'Personal Goals & Targets',
       'fasting': 'Intermittent Fasting',
       'planner': 'Weekly Planner',
@@ -15256,7 +15256,7 @@ const CUP_DENSITY = {
         if (brand) brand.classList.add('hidden');
         if (headerTitle) {
           headerTitle.classList.remove('hidden');
-          headerTitle.textContent = TAB_TITLES[tabName] || 'Keto Planner';
+          headerTitle.textContent = TAB_TITLES[tabName] || 'Keto Assistant';
         }
         if (innerRight) innerRight.classList.remove('hidden');
       }
@@ -20582,7 +20582,7 @@ const CUP_DENSITY = {
         return;
       }
 
-      let lines = ['🛒 *Keto Planner — Shopping List*', '═══════════════════'];
+      let lines = ['🛒 *Keto Assistant — Shopping List*', '═══════════════════'];
       const groups = {};
       activeItems.forEach(item => {
         const aisle = getAisle(item.name);
@@ -20605,7 +20605,7 @@ const CUP_DENSITY = {
       lines.push('');
       lines.push('───────────────────');
       lines.push(`Total: ${activeItems.length} item${activeItems.length === 1 ? '' : 's'} to buy`);
-      lines.push('Shared via Keto Planner');
+      lines.push('Shared via Keto Assistant');
 
       const shareText = lines.join('\n');
 
@@ -21924,7 +21924,7 @@ const CUP_DENSITY = {
 
         const headerTitle = document.getElementById('appHeaderTitle');
         if (headerTitle && currentTab && currentTab !== 'home') {
-          headerTitle.textContent = TAB_TITLES[currentTab] || 'Keto Planner';
+          headerTitle.textContent = TAB_TITLES[currentTab] || 'Keto Assistant';
         }
         updateHeaderGoalsDisplay();
       }
@@ -22783,7 +22783,7 @@ const CUP_DENSITY = {
           if (statusMsg) statusMsg.textContent = isRo ? `Actualizare găsită: ${latestTag}` : `Update available: ${latestTag}`;
         } else {
           if (manual) {
-            showAppToast(isRo ? '✅ Aplicația Keto Planner este la zi!' : '✅ Keto Planner is up to date!');
+            showAppToast(isRo ? '✅ Aplicația Keto Assistant este la zi!' : '✅ Keto Assistant is up to date!');
           }
           if (statusMsg) statusMsg.textContent = isRo ? 'Aplicația este la zi.' : 'App is up to date.';
         }
@@ -23402,7 +23402,7 @@ const CUP_DENSITY = {
             '🧪 Înregistrare flexibilă fără conflicte: se pot salva doar cetonele sau doar greutatea/glicemia în mod independent',
             '✨ Interfață aerisită în Trackerul de Sănătate prin eliminarea cardurilor statice de glosar',
             '🎨 Comutare Temă (Luminos / Întunecat) mutată complet în secțiunea Setări & Backup',
-            '📱 Antet principal pe 2 rânduri: titlul Keto Planner centrat pe primul rând, butoanele de post și sync pe al doilea',
+            '📱 Antet principal pe 2 rânduri: titlul Keto Assistant centrat pe primul rând, butoanele de post și sync pe al doilea',
             '📊 Prezentare compactă pe 7 zile a macronutrienților cu legendă aliniată pe un singur rând',
             '🎉 Temporizator fasting cizelat: afișare celebrare 30 secunde, urmată de ora următorului post în antet și numărătoare inversă pe buton'
           ],
@@ -23413,7 +23413,7 @@ const CUP_DENSITY = {
             '🧪 Conflict-free flexible logging: record ketones only, weight only, or glucose only without validation barriers',
             '✨ Cleaned Health Tracker interface by removing static glossary cards to streamline logging',
             '🎨 Moved Light / Dark theme selector to a dedicated card in Settings & Backup',
-            '📱 Centered 2-line Main Menu header: Keto Planner title centered on line 1, fasting & cloud sync on line 2',
+            '📱 Centered 2-line Main Menu header: Keto Assistant title centered on line 1, fasting & cloud sync on line 2',
             '📊 Compacted 7-day macro bar chart overview with single-line legend',
             '🎉 Polished fasting timer: celebration feedback for 30s then switches to next fast start hour in header & countdown on home button'
           ]
@@ -23612,12 +23612,12 @@ const CUP_DENSITY = {
         date: '14 Oct 2026',
         items: {
           ro: [
-            '🚀 Lansare publică oficială Keto Planner',
+            '🚀 Lansare publică oficială Keto Assistant',
             '📱 Modul nativ Android pentru descărcare și instalare actualizări fără cablu',
             '👥 Sincronizare live în timp real a meselor și stocului cu familia / partenerul'
           ],
           en: [
-            '🚀 Official public release of Keto Planner',
+            '🚀 Official public release of Keto Assistant',
             '📱 Native Android package installation integration',
             '👥 Real-time household meal plan and stock synchronization'
           ]
@@ -24710,7 +24710,7 @@ const CUP_DENSITY = {
       });
       document.getElementById('syncShareCodeBtn')?.addEventListener('click', () => {
         if (currentHouseholdCode && window.Android && window.Android.shareOrSave) {
-          window.Android.shareOrSave(currentHouseholdCode, "Join my Keto Planner household!");
+          window.Android.shareOrSave(currentHouseholdCode, "Join my Keto Assistant household!");
         }
       });
       document.getElementById('syncForcePushBtn')?.addEventListener('click', () => pushToCloud(true));
